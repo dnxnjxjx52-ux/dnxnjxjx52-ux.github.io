@@ -6,7 +6,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Kraken Shop KG </title>
+    <title>Kraken Shop KG</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@0.469.0"></script>
@@ -86,7 +86,6 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Ambient Aurora Layer */
         .aurora-bg {
             position: fixed;
             inset: 0;
@@ -126,7 +125,6 @@
             -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 75%);
         }
 
-        /* Neo-Glassmorphism */
         .glass-panel {
             background: linear-gradient(155deg, rgba(16, 29, 56, 0.82) 0%, rgba(8, 15, 32, 0.88) 100%);
             backdrop-filter: blur(18px);
@@ -135,7 +133,6 @@
             box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 12px 34px rgba(0, 0, 0, 0.45);
         }
 
-        /* Floating Dock Navigation */
         .floating-dock {
             background: rgba(6, 12, 26, 0.86);
             backdrop-filter: blur(22px);
@@ -152,7 +149,6 @@
             animation-play-state: paused;
         }
 
-        /* Interactive Holographic Card with Spotlight */
         .showcase-card {
             --mx: 50%;
             --my: 50%;
@@ -185,7 +181,6 @@
             box-shadow: 0 22px 44px -12px rgba(2, 5, 14, 0.9), 0 0 26px rgba(34, 211, 238, 0.28);
         }
 
-        /* Shimmer Button Effect */
         .btn-shimmer {
             position: relative;
             overflow: hidden;
@@ -201,7 +196,6 @@
             pointer-events: none;
         }
 
-        /* Custom Range Slider */
         input[type="range"].cyber-range {
             -webkit-appearance: none;
             appearance: none;
@@ -227,7 +221,6 @@
             transform: scale(1.22);
         }
 
-        /* Snow Caps */
         .card-snow-drift {
             position: absolute;
             top: -4px; left: -2px; right: -2px; height: 14px;
@@ -249,7 +242,6 @@
             pointer-events: none; z-index: 15;
         }
 
-        /* Santa Hat Perched on Corner */
         .santa-corner-hat {
             position: absolute;
             top: -22px;
@@ -266,7 +258,86 @@
             transform: scale(1.16) rotate(-12deg);
         }
 
-        /* Apple Pay Confirmation Animations */
+        /* Telegram Spoiler Effect for QR Code */
+        .qr-spoiler-box {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .qr-spoiler-box .qr-img-layer {
+            transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .qr-spoiler-box.is-masked .qr-img-layer {
+            filter: blur(11px) brightness(0.45) contrast(1.2);
+            transform: scale(1.06);
+        }
+        .qr-spoiler-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            border-radius: inherit;
+            background: radial-gradient(circle at center, rgba(9, 18, 38, 0.72) 0%, rgba(2, 5, 14, 0.92) 100%);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.38s ease, transform 0.38s ease;
+        }
+        .qr-spoiler-box:not(.is-masked) .qr-spoiler-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.08);
+        }
+
+        /* Smooth FAQ Accordion using CSS Grid */
+        .faq-card {
+            transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .faq-card.is-open {
+            border-color: rgba(34, 211, 238, 0.42);
+            background: rgba(9, 18, 38, 0.95);
+            box-shadow: 0 8px 24px -8px rgba(34, 211, 238, 0.22);
+        }
+        .faq-body-wrap {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .faq-card.is-open .faq-body-wrap {
+            grid-template-rows: 1fr;
+        }
+        .faq-body-inner {
+            overflow: hidden;
+        }
+        .faq-answer-text {
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity 0.28s ease 0.06s, transform 0.28s ease 0.06s;
+        }
+        .faq-card.is-open .faq-answer-text {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .faq-chevron {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+        }
+        .faq-card.is-open .faq-chevron {
+            transform: rotate(180deg);
+            color: #22d3ee;
+        }
+
+        /* Smooth Telegram Channel Feed Pill Transition */
+        .tg-feed-text {
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tg-feed-text.is-switching {
+            opacity: 0;
+            transform: translateY(5px);
+        }
+
         @keyframes appleRingDraw {
             0% { stroke-dashoffset: 188; transform: scale(0.82) rotate(-45deg); opacity: 0.3; }
             60% { opacity: 1; transform: scale(1.04) rotate(0deg); }
@@ -311,23 +382,39 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between bg-abyss text-slate-100 font-sans antialiased">
 
-    <!-- AMBIENT AURORA & CYBER GRID -->
     <div class="aurora-bg">
         <div class="aurora-orb-1 animate-aurora-slow"></div>
         <div class="aurora-orb-2 animate-aurora-slow" style="animation-delay: -5s;"></div>
         <div class="cyber-grid"></div>
     </div>
 
-    <!-- INTERACTIVE SNOW & PARTICLE BURST CANVAS -->
     <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
 
-    <!-- 1. SPLASH SCREEN -->
+    <!-- 1. SPLASH SCREEN WITH BOT PHOTO -->
     <div id="splash-screen" class="fixed inset-0 z-50 bg-abyss flex flex-col items-center justify-center p-6 transition-opacity duration-500">
         <div class="relative flex flex-col items-center text-center max-w-xs w-full space-y-5">
             <div class="relative">
-                <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-cyan-400/30 to-purple-500/30 blur-xl animate-pulse-glow"></div>
-                <div class="relative w-24 h-24 rounded-3xl bg-gradient-to-br from-cyan-400/25 via-card to-purple-500/25 border border-iceBlue/50 flex items-center justify-center animate-float kraken-glow">
-                    <i data-lucide="crown" class="w-12 h-12 text-iceBlue"></i>
+                <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-cyan-400/35 to-purple-500/35 blur-xl animate-pulse-glow"></div>
+                <div class="relative w-24 h-24 rounded-3xl bg-gradient-to-br from-cyan-400/25 via-card to-purple-500/25 border border-iceBlue/55 flex items-center justify-center animate-float kraken-glow overflow-hidden p-1">
+                    <img id="splash-bot-photo" src="images/bot_avatar.png" alt="Аватар бота Kraken Shop KG" onerror="this.classList.add('hidden'); document.getElementById('splash-bot-fallback').classList.remove('hidden');" class="w-full h-full object-cover rounded-2xl">
+                    <div id="splash-bot-fallback" class="hidden w-full h-full rounded-2xl bg-card flex items-center justify-center">
+                        <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
+                            <defs>
+                                <linearGradient id="splashKrakenGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#a5f3fc"/>
+                                    <stop offset="50%" stop-color="#22d3ee"/>
+                                    <stop offset="100%" stop-color="#a855f7"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 22C12 13.1634 17.3726 7 24 7C30.6274 7 36 13.1634 36 22V27H12V22Z" fill="url(#splashKrakenGrad)"/>
+                            <circle cx="19" cy="19" r="2.2" fill="#02050e"/>
+                            <circle cx="29" cy="19" r="2.2" fill="#02050e"/>
+                            <path d="M14 27C11 33 12 39 16 41" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M21 27C20 34 22 39 24 41" stroke="#a5f3fc" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M27 27C28 34 26 39 24 41" stroke="#a5f3fc" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M34 27C37 33 36 39 32 41" stroke="#c084fc" stroke-width="2.6" stroke-linecap="round"/>
+                        </svg>
+                    </div>
                 </div>
             </div>
             <div class="space-y-1">
@@ -351,16 +438,31 @@
     <!-- 2. MAIN APPLICATION CONTAINER -->
     <div id="app-content" class="relative z-10 max-w-md w-full mx-auto px-4 pt-3 pb-28 space-y-4 opacity-0 transition-opacity duration-500">
 
-        <!-- TOP COMPACT HUD HEADER -->
+        <!-- TOP COMPACT HUD HEADER WITH LOGO -->
         <header class="glass-panel rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center shrink-0 shadow-lg">
-                    <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+                <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400/25 via-card to-purple-600/25 border border-cyan-300/40 flex items-center justify-center shrink-0 shadow-lg">
+                    <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="headerLogoGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#a5f3fc"/>
+                                <stop offset="55%" stop-color="#22d3ee"/>
+                                <stop offset="100%" stop-color="#c084fc"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M9 16.5C9 10.2 13 6 18 6C23 6 27 10.2 27 16.5V20.5H9V16.5Z" fill="url(#headerLogoGrad)"/>
+                        <circle cx="14.5" cy="14.5" r="1.7" fill="#02050e"/>
+                        <circle cx="21.5" cy="14.5" r="1.7" fill="#02050e"/>
+                        <path d="M10.5 20.5C8.5 25 9.5 29 12.5 30.5" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M16 20.5C15.5 26 16.8 29 18 30.5" stroke="#a5f3fc" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M20 20.5C20.5 26 19.2 29 18 30.5" stroke="#a5f3fc" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M25.5 20.5C27.5 25 26.5 29 23.5 30.5" stroke="#c084fc" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
                     <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-abyss"></span>
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5">
-                        <h1 class="font-display text-xs font-black text-white tracking-wider truncate">KRAKEN SHOP KG</h1>
+                        <span class="font-display text-xs font-black text-white tracking-wider truncate">KRAKEN KG</span>
                         <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-cyan-400/15 text-neonCyan border border-cyan-300/25">24/7</span>
                     </div>
                     <p id="tg-user-greeting" class="text-[11px] text-cyan-200/80 truncate">Привет, Гость</p>
@@ -387,8 +489,8 @@
         <!-- VIEW 1: SHOP -->
         <main id="view-shop" class="space-y-3.5 tab-fade-in">
 
-            <!-- HERO HOLOGRAPHIC BANNER WITH LIVE COUNTDOWN -->
-            <section class="glass-panel snow-cap-top rounded-3xl p-4 bg-gradient-to-br from-cyan-500/20 via-ocean to-purple-600/25 border border-cyan-300/35 relative overflow-hidden">
+            <!-- HERO HOLOGRAPHIC BANNER WITH LIVE COUNTDOWN & CHANNEL PULSE -->
+            <section class="glass-panel snow-cap-top rounded-3xl p-4 bg-gradient-to-br from-cyan-500/20 via-ocean to-purple-600/25 border border-cyan-300/35 relative overflow-hidden space-y-3">
                 <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-cyan-400/15 blur-2xl pointer-events-none"></div>
                 <div class="relative z-10 flex items-center justify-between gap-3">
                     <div class="space-y-1.5">
@@ -404,7 +506,7 @@
                             </span>
                         </div>
                         <h2 class="font-display text-base font-black text-white leading-snug">
-                            Stars, Premium и NFT по курсу КР
+                            Stars и Premium по курсу КР
                         </h2>
                         <p class="text-[11px] text-slate-300">
                             Моментальная выдача в Telegram · Оплата через О!Деньги.
@@ -414,6 +516,23 @@
                         <i data-lucide="star" class="w-9 h-9 text-amber-300 fill-amber-300/35"></i>
                     </div>
                 </div>
+
+                <!-- UNOBTRUSIVE TELEGRAM CHANNEL PULSE STRIP (@krakenswaka) -->
+                <button type="button" onclick="openTgChannel()" class="relative z-10 w-full rounded-2xl bg-abyss/80 hover:bg-abyss border border-cyan-300/25 hover:border-neonCyan px-3 py-2 flex items-center justify-between gap-2 text-left transition group">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="shrink-0 inline-flex items-center gap-1 text-[9px] font-display font-extrabold uppercase px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                            <i data-lucide="send" class="w-2.5 h-2.5"></i>
+                            <span>@krakenswaka</span>
+                        </span>
+                        <span id="tg-channel-pulse-text" class="tg-feed-text text-[11px] text-slate-200 truncate">
+                            Актуальный курс Stars, розыгрыши и статус NFT в канале
+                        </span>
+                    </div>
+                    <span class="shrink-0 text-[10px] font-bold text-neonCyan inline-flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
+                        <span>Открыть</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                </button>
             </section>
 
             <!-- LIVE PURCHASES TICKER -->
@@ -441,7 +560,6 @@
                     </span>
                 </div>
 
-                <!-- Slider + Numeric Input -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5 bg-abyss/90 border border-cyan-300/25 rounded-xl px-3 py-1.5">
@@ -456,7 +574,6 @@
                     <input id="custom-stars-slider" type="range" min="50" max="10000" step="50" value="500" oninput="syncStarsFromSlider()" class="cyber-range w-full">
                 </div>
 
-                <!-- Quick Presets + Buy CTA -->
                 <div class="flex items-center justify-between gap-1.5 pt-0.5">
                     <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
                         <button type="button" onclick="setPresetStars(100)" class="px-2.5 py-1.5 rounded-lg bg-abyss border border-white/10 hover:border-neonCyan text-[11px] font-mono font-bold text-slate-200 transition">100</button>
@@ -485,13 +602,13 @@
                     <span>Premium</span>
                 </button>
                 <button onclick="setCategory('nft')" data-cat="nft" class="cat-btn shrink-0 px-3.5 py-2 rounded-2xl text-xs font-semibold bg-card/90 text-slate-200 border border-cyan-300/15 hover:border-cyan-300/40 transition inline-flex items-center gap-1.5">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i>
                     <span>NFT Подарки</span>
                 </button>
             </section>
 
             <!-- SEARCH & FILTER TOOLBAR -->
-            <section class="flex items-center gap-2">
+            <section id="catalog-toolbar" class="flex items-center gap-2">
                 <div class="relative flex-1">
                     <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     <input id="catalog-search-input" type="text" oninput="renderProducts()" placeholder="Поиск по каталогу..." class="w-full bg-card/90 border border-cyan-300/20 rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-neonCyan">
@@ -502,6 +619,35 @@
                     <option value="price_desc">Сначала дороже</option>
                     <option value="favorites">❤️ Избранное</option>
                 </select>
+            </section>
+
+            <!-- NFT UNAVAILABLE NOTICE BANNER -->
+            <section id="nft-unavailable-banner" class="hidden glass-panel rounded-3xl p-4 border border-amber-400/45 bg-gradient-to-br from-amber-500/15 via-ocean to-rose-950/25 space-y-3">
+                <div class="flex items-start gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-400/45 flex items-center justify-center shrink-0 text-amber-300">
+                        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0 flex-1 space-y-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/35">
+                                Ошибка · Временно недоступно
+                            </span>
+                        </div>
+                        <h3 class="font-display text-sm font-black text-white">NFT подарки временно не выдаются</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Раздел NFT сейчас на паузе из-за технической ошибки на стороне выдачи. Актуальные новости и запуск смотрите в нашем Telegram-канале <span class="font-mono text-amber-300">@krakenswaka</span>.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <button type="button" onclick="openTgChannel()" class="flex-1 py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 text-abyss font-display font-black text-xs inline-flex items-center justify-center gap-1.5 shadow-lg active:scale-98 transition">
+                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                        <span>Смотреть в @krakenswaka</span>
+                    </button>
+                    <button type="button" onclick="setCategory('stars')" class="px-3.5 py-2.5 rounded-xl bg-abyss/90 border border-cyan-300/25 text-xs font-bold text-iceBlue hover:border-neonCyan transition">
+                        К Stars
+                    </button>
+                </div>
             </section>
 
             <!-- PRODUCTS HOLOGRAPHIC GRID -->
@@ -540,6 +686,140 @@
                 </div>
                 <div id="reviews-list" class="space-y-2"></div>
             </section>
+
+            <!-- SMOOTH ANIMATED FAQ SECTION -->
+            <section id="faq-section" class="glass-panel rounded-3xl p-4 border border-cyan-300/25 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-neonCyan"></i>
+                        <h3 class="font-display text-xs font-black text-white">Частые вопросы</h3>
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400">FAQ · 6 ответов</span>
+                </div>
+
+                <div id="faq-accordion-list" class="space-y-2">
+                    <div class="faq-card bg-abyss/80 border border-white/10 rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaqItem(this)" class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left">
+                            <span class="text-xs font-bold text-white">Как быстро приходят Stars и Premium?</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 faq-chevron"></i>
+                        </button>
+                        <div class="faq-body-wrap">
+                            <div class="faq-body-inner">
+                                <p class="faq-answer-text text-[11px] text-slate-300 leading-relaxed px-3.5 pb-3 pt-1.5 border-t border-white/10">
+                                    Обычно зачисление занимает от 2 до 15 минут после оплаты через О!Деньги и отправки чека в чат с ботом. В пиковые часы — до 30 минут.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-card bg-abyss/80 border border-white/10 rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaqItem(this)" class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left">
+                            <span class="text-xs font-bold text-white">Нужен ли пароль или вход в мой аккаунт?</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 faq-chevron"></i>
+                        </button>
+                        <div class="faq-body-wrap">
+                            <div class="faq-body-inner">
+                                <p class="faq-answer-text text-[11px] text-slate-300 leading-relaxed px-3.5 pb-3 pt-1.5 border-t border-white/10">
+                                    Нет, доступ к аккаунту не нужен. Stars и подписка Telegram Premium отправляются официально по вашему <span class="font-mono text-iceBlue">@username</span>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-card bg-abyss/80 border border-white/10 rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaqItem(this)" class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left">
+                            <span class="text-xs font-bold text-white">Почему временно недоступны NFT подарки?</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 faq-chevron"></i>
+                        </button>
+                        <div class="faq-body-wrap">
+                            <div class="faq-body-inner">
+                                <p class="faq-answer-text text-[11px] text-slate-300 leading-relaxed px-3.5 pb-3 pt-1.5 border-t border-white/10">
+                                    Раздел NFT временно поставлен на паузу из-за технической ошибки при отправке. Как только выдача восстановится, мы сразу сообщим в канале <span class="font-mono text-neonCyan">@krakenswaka</span>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-card bg-abyss/80 border border-white/10 rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaqItem(this)" class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left">
+                            <span class="text-xs font-bold text-white">Можно ли оформить заказ в подарок другу?</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 faq-chevron"></i>
+                        </button>
+                        <div class="faq-body-wrap">
+                            <div class="faq-body-inner">
+                                <p class="faq-answer-text text-[11px] text-slate-300 leading-relaxed px-3.5 pb-3 pt-1.5 border-t border-white/10">
+                                    Да! При оформлении укажите <span class="font-mono text-iceBlue">@username</span> получателя. Убедитесь, что у него открыт профиль и не скрыта возможность получать подарки.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-card bg-abyss/80 border border-white/10 rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaqItem(this)" class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left">
+                            <span class="text-xs font-bold text-white">Как применить промокод ZIMAKRAK?</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 faq-chevron"></i>
+                        </button>
+                        <div class="faq-body-wrap">
+                            <div class="faq-body-inner">
+                                <p class="faq-answer-text text-[11px] text-slate-300 leading-relaxed px-3.5 pb-3 pt-1.5 border-t border-white/10">
+                                    Промокод <span class="font-mono text-neonCyan">ZIMAKRAK</span> даёт скидку 20% при сумме заказа от 1 000 сом. Нажмите «Вставить ZIMAKRAK» или введите его вручную перед оплатой.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-card bg-abyss/80 border border-white/10 rounded-2xl overflow-hidden">
+                        <button type="button" onclick="toggleFaqItem(this)" class="w-full px-3.5 py-3 flex items-center justify-between gap-2 text-left">
+                            <span class="text-xs font-bold text-white">Что делать, если ошибся в @username?</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 faq-chevron"></i>
+                        </button>
+                        <div class="faq-body-wrap">
+                            <div class="faq-body-inner">
+                                <p class="faq-answer-text text-[11px] text-slate-300 leading-relaxed px-3.5 pb-3 pt-1.5 border-t border-white/10">
+                                    Сразу напишите в поддержку через бот с номером заказа (<span class="font-mono text-emerald-300">KRK-...</span>), пока оператор не отправил звёзды или подписку.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BOTTOM FOOTER: CHANNEL, CONTACTS & SERVICE INFO -->
+            <footer class="glass-panel rounded-3xl p-4 border border-cyan-300/20 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-cyan-400/15 border border-cyan-300/30 flex items-center justify-center text-neonCyan">
+                            <i data-lucide="compass" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <p class="font-display text-xs font-black text-white">Kraken Shop KG</p>
+                            <p class="text-[10px] text-slate-400">Официальный сервис цифровых товаров КР</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                        Онлайн 24/7
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="openTgChannel()" class="py-2.5 px-3 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 flex items-center justify-center gap-1.5 text-xs font-display font-bold text-sky-200 transition active:scale-98">
+                        <i data-lucide="send" class="w-3.5 h-3.5 text-sky-300"></i>
+                        <span>ТГ-канал</span>
+                    </button>
+                    <button type="button" onclick="openSupportOrBot()" class="py-2.5 px-3 rounded-2xl bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-300/35 flex items-center justify-center gap-1.5 text-xs font-display font-bold text-iceBlue transition active:scale-98">
+                        <i data-lucide="headset" class="w-3.5 h-3.5 text-neonCyan"></i>
+                        <span>Связь / Бот</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10 text-[10px] text-slate-400">
+                    <button type="button" onclick="copyTgChannelLink()" class="hover:text-iceBlue transition inline-flex items-center gap-1 font-mono">
+                        <span>t.me/krakenswaka</span>
+                        <i data-lucide="copy" class="w-3 h-3"></i>
+                    </button>
+                    <span>Оплата: О!Деньги · Бишкек / КР</span>
+                </div>
+            </footer>
         </main>
 
         <!-- VIEW 2: ORDERS HISTORY -->
@@ -553,11 +833,7 @@
 
         <!-- VIEW 3: PROFILE 2.0 -->
         <section id="view-profile" class="hidden space-y-3.5 tab-fade-in pt-3">
-
-            <!-- VIP DIGITAL PASS CARD WITH SANTA HAT ON CORNER -->
             <div class="relative glass-panel rounded-3xl p-5 bg-gradient-to-br from-cyan-500/20 via-ocean to-purple-600/25 border border-cyan-300/40 overflow-visible space-y-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.55)]">
-
-                <!-- Interactive Santa Hat Perched on Top-Left Corner -->
                 <svg onclick="celebrateSantaHat(event)" title="Нажми на шапку Деда Мороза!" class="santa-corner-hat animate-santa-sway" viewBox="0 0 96 76" fill="none" xmlns="http://www.w3.org/2000/svg" role="button" aria-label="Шапка Деда Мороза">
                     <defs>
                         <linearGradient id="santaRedGrad" x1="10" y1="12" x2="78" y2="62" gradientUnits="userSpaceOnUse">
@@ -576,13 +852,11 @@
                     <rect x="10" y="49" width="44" height="13" rx="6.5" transform="rotate(-8 10 49)" fill="url(#santaFurGrad)" stroke="#bae6fd" stroke-width="1.2"/>
                 </svg>
 
-                <!-- Top Row: Pass Label & Rank Badge -->
                 <div class="flex items-center justify-between pl-7">
                     <span class="text-[10px] font-mono uppercase tracking-widest text-iceBlue/80">KRAKEN PASS · KG</span>
                     <span id="account-status-badge" class="text-[10px] font-display font-black px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">Новичок</span>
                 </div>
 
-                <!-- User Info + Telegram Avatar -->
                 <div class="flex items-center gap-3.5 pt-0.5">
                     <div class="relative shrink-0">
                         <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-cyan-400 via-neonCyan to-purple-500 opacity-70 blur-xs"></div>
@@ -604,7 +878,6 @@
                     </div>
                 </div>
 
-                <!-- Rank Progress Bar -->
                 <div class="bg-abyss/75 rounded-2xl p-2.5 border border-cyan-300/15 space-y-1.5">
                     <div class="flex items-center justify-between text-[10px]">
                         <span id="rank-progress-label" class="font-semibold text-slate-300">До статуса VIP: 1 500 сом</span>
@@ -615,7 +888,6 @@
                     </div>
                 </div>
 
-                <!-- Stats Grid -->
                 <div class="grid grid-cols-3 gap-2">
                     <div class="bg-abyss/80 rounded-2xl p-2.5 border border-white/10">
                         <p class="text-[10px] text-slate-400">Заказов</p>
@@ -632,7 +904,6 @@
                 </div>
             </div>
 
-            <!-- SAVED DEFAULT RECIPIENT CARD -->
             <div class="glass-panel rounded-2xl p-3.5 border border-cyan-300/20 space-y-2">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-display font-bold text-white flex items-center gap-1.5">
@@ -654,7 +925,6 @@
                 </div>
             </div>
 
-            <!-- FAVORITES SHELF IN PROFILE -->
             <div class="glass-panel rounded-2xl p-3.5 border border-rose-400/20 space-y-2.5">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-display font-bold text-white flex items-center gap-1.5">
@@ -666,7 +936,6 @@
                 <div id="profile-favorites-list" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
             </div>
 
-            <!-- PROFILE ACTIONS -->
             <div class="glass-panel rounded-2xl p-3.5 space-y-2">
                 <button id="admin-profile-photo-btn" onclick="openPhotoManager()" class="hidden w-full py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 flex items-center justify-between text-xs font-bold text-amber-300 transition">
                     <span class="flex items-center gap-2">
@@ -674,6 +943,10 @@
                         Админ: Управление фото витрины
                     </span>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
+                </button>
+                <button onclick="openTgChannel()" class="w-full py-2.5 px-3 rounded-xl bg-abyss/80 hover:bg-abyss border border-cyan-300/20 flex items-center justify-between text-xs font-semibold text-white transition">
+                    <span class="flex items-center gap-2"><i data-lucide="send" class="w-4 h-4 text-sky-400"></i>Telegram-канал @krakenswaka</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
                 </button>
                 <button id="support-btn" onclick="openSupport()" class="hidden w-full py-2.5 px-3 rounded-xl bg-abyss/80 hover:bg-abyss border border-cyan-300/20 flex items-center justify-between text-xs font-semibold text-white transition">
                     <span class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-iceBlue"></i>Поддержка</span>
@@ -718,7 +991,67 @@
         </nav>
     </div>
 
-    <!-- 4. CHECKOUT & QR PAYMENT DRAWER -->
+    <!-- 4. PRODUCT SHOWCASE PREVIEW MODAL (STEP 1 BEFORE PAYMENT) -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden">
+        <div id="preview-backdrop" onclick="closePreview()" class="bottom-sheet-backdrop fixed inset-0 bg-black/80 backdrop-blur-xs opacity-0"></div>
+
+        <div id="preview-panel" class="bottom-sheet-panel fixed bottom-0 inset-x-0 max-w-md mx-auto bg-ocean border-t border-cyan-300/40 rounded-t-3xl p-5 translate-y-full shadow-2xl max-h-[90vh] overflow-y-auto snow-cap-top space-y-4">
+            <div class="w-12 h-1.5 bg-slate-600 rounded-full mx-auto"></div>
+
+            <div class="flex items-center justify-between">
+                <span id="preview-badge" class="text-[10px] font-display font-bold uppercase px-2.5 py-1 rounded-full bg-cyan-400/15 text-iceBlue border border-cyan-300/30">
+                    Telegram Stars
+                </span>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" id="preview-fav-btn" onclick="togglePreviewFavorite()" aria-label="В избранное" class="p-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 hover:text-rose-400 transition">
+                        <i data-lucide="heart" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="closePreview()" class="p-2 rounded-xl bg-white/5 text-slate-400 hover:text-white transition">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Large Showcase Image -->
+            <div class="relative h-48 rounded-3xl bg-gradient-to-b from-cyan-400/15 via-abyss to-purple-500/15 border border-cyan-300/25 flex items-center justify-center p-4 overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.18),transparent_68%)] pointer-events-none"></div>
+                <div id="preview-image-box" class="relative z-10 w-36 h-36 flex items-center justify-center animate-float"></div>
+            </div>
+
+            <!-- Title, Price & Description -->
+            <div class="space-y-2">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <h3 id="preview-title" class="font-display text-lg font-black text-white leading-snug">500 Telegram Stars</h3>
+                        <p id="preview-subtitle" class="text-xs text-cyan-200/80 mt-0.5">Для подарков и ботов</p>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p id="preview-price" class="font-display text-lg font-black text-neonCyan">910 сом</p>
+                        <p class="text-[10px] text-slate-400">О!Деньги · без скрытых %</p>
+                    </div>
+                </div>
+                <p id="preview-description" class="text-xs text-slate-300 leading-relaxed bg-abyss/75 border border-white/10 rounded-2xl p-3">
+                    Официальное пополнение звёзд Telegram на любой аккаунт по @username. Зачисление занимает пару минут после оплаты.
+                </p>
+            </div>
+
+            <!-- Key Perks -->
+            <div id="preview-perks" class="grid grid-cols-2 gap-2 text-[11px]"></div>
+
+            <!-- CTA Actions -->
+            <div class="flex items-center gap-2 pt-1">
+                <button type="button" onclick="closePreview()" class="px-4 py-3.5 rounded-2xl bg-abyss border border-white/10 text-xs font-bold text-slate-300 hover:text-white transition">
+                    Назад
+                </button>
+                <button type="button" onclick="proceedFromPreviewToCheckout()" class="btn-shimmer flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-white via-cyan-300 to-neonCyan text-abyss font-display font-black text-xs shadow-[0_0_25px_rgba(34,211,238,0.4)] active:scale-98 transition inline-flex items-center justify-center gap-2">
+                    <span>Перейти к оформлению</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. CHECKOUT & QR PAYMENT DRAWER -->
     <div id="checkout-modal" class="fixed inset-0 z-50 hidden">
         <div id="checkout-backdrop" onclick="closeCheckout()" class="bottom-sheet-backdrop fixed inset-0 bg-black/80 backdrop-blur-xs opacity-0"></div>
 
@@ -757,7 +1090,6 @@
                     </div>
                 </div>
 
-                <!-- PROMO CODE INPUT -->
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
                         <label class="text-xs font-semibold text-slate-300">Промокод (если есть)</label>
@@ -776,8 +1108,26 @@
 
                 <div class="bg-abyss/95 rounded-2xl p-3.5 border border-cyan-300/25 space-y-3">
                     <div class="flex items-center gap-3.5">
-                        <div class="w-24 h-24 shrink-0 rounded-2xl bg-white p-2 shadow-inner border border-cyan-200 flex items-center justify-center relative overflow-hidden">
-                            <img src="5237787333183087967.jpg" alt="О!Деньги QR" class="w-full h-full object-contain">
+                        <div id="qr-spoiler-container" onclick="toggleQrSpoiler(event)" title="Нажмите, чтобы показать или скрыть QR" class="qr-spoiler-box is-masked w-24 h-24 shrink-0 rounded-2xl bg-white p-2 shadow-inner border border-cyan-300/60 flex items-center justify-center relative overflow-hidden">
+                            <img src="5237787333183087967.jpg" alt="О!Деньги QR" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="qr-img-layer w-full h-full object-contain">
+                            <div style="display:none;" class="qr-img-layer w-full h-full flex-col items-center justify-center text-abyss text-center p-1">
+                                <i data-lucide="qr-code" class="w-9 h-9 text-abyss"></i>
+                                <span class="text-[8px] font-mono font-bold mt-0.5">QR О!Деньги</span>
+                            </div>
+
+                            <button type="button" id="qr-remask-btn" onclick="remaskQrSpoiler(event)" title="Скрыть QR" class="hidden absolute top-1 right-1 z-20 w-5 h-5 rounded-md bg-abyss/85 text-iceBlue border border-cyan-300/40 flex items-center justify-center shadow">
+                                <i data-lucide="eye-off" class="w-3 h-3"></i>
+                            </button>
+
+                            <div id="qr-spoiler-overlay" class="qr-spoiler-overlay">
+                                <canvas id="qr-spoiler-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+                                <div class="relative z-10 flex flex-col items-center text-center px-1 pointer-events-none">
+                                    <div class="w-7 h-7 rounded-full bg-cyan-400/20 border border-iceBlue/50 flex items-center justify-center shadow-[0_0_12px_rgba(34,211,238,0.5)]">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5 text-iceBlue"></i>
+                                    </div>
+                                    <span class="text-[9px] font-display font-bold text-white tracking-wide mt-1 drop-shadow">Показать QR</span>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="min-w-0 flex-1 space-y-1.5">
@@ -786,7 +1136,7 @@
                                 <span class="text-[10px] text-emerald-400 font-semibold">Активен</span>
                             </div>
                             <p class="text-[11px] text-slate-400 leading-snug">
-                                Отсканируйте QR или переведите на номер:
+                                Нажмите на QR, чтобы открыть, или переведите на номер:
                             </p>
                             <div class="flex items-center justify-between gap-2 bg-card/90 border border-white/10 rounded-xl px-2.5 py-1.5">
                                 <span id="qr-requisite-value" class="text-[11px] font-mono text-white truncate">+996 551 271 209</span>
@@ -868,7 +1218,7 @@
         </div>
     </div>
 
-    <!-- 5. ADMIN PHOTO MANAGER MODAL -->
+    <!-- 6. ADMIN PHOTO MANAGER MODAL -->
     <div id="photo-manager-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="max-w-md w-full bg-ocean border border-amber-400/40 rounded-3xl p-5 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
@@ -901,21 +1251,28 @@
 
     <script>
         const ADMIN_IDS = [7767734815];
+        const NFT_AVAILABLE = false;
+        const CHANNEL_URL = 'https://t.me/krakenswaka';
         const urlParams = new URLSearchParams(window.location.search);
         const BOT_USERNAME = (urlParams.get('bot') || '').replace(/^@/, '');
-        const SUPPORT_LINK = BOT_USERNAME ? `https://t.me/${BOT_USERNAME}` : '';
+        const SUPPORT_LINK = BOT_USERNAME ? `https://t.me/${BOT_USERNAME}` : CHANNEL_URL;
 
         const PROMO_CODES = {
             'ZIMAKRAK': { discountPercent: 20, minKgs: 1000, label: 'Зимняя скидка -20%' }
         };
+
+        const CHANNEL_UPDATES = [
+            'Актуальный курс Stars, розыгрыши и статус NFT в канале',
+            'Свежие промокоды и закрытые скидки для подписчиков',
+            'Новости по запуску NFT подарков и отчёты выдач'
+        ];
 
         const LIVE_PURCHASES = [
             { user: '@al***', item: '500 Telegram Stars', time: '2 мин назад' },
             { user: '@nu***', item: 'Telegram Premium 3 мес.', time: '5 мин назад' },
             { user: '@be***', item: '1 000 Telegram Stars', time: '9 мин назад' },
             { user: '@ai***', item: 'Telegram Premium 12 мес.', time: '14 мин назад' },
-            { user: '@da***', item: '2 500 Telegram Stars', time: '19 мин назад' },
-            { user: '@er***', item: 'Astral Shard (NFT)', time: '26 мин назад' }
+            { user: '@da***', item: '2 500 Telegram Stars', time: '19 мин назад' }
         ];
 
         const CUSTOMER_REVIEWS = [
@@ -988,6 +1345,7 @@
         let savedDefaultRecipient = loadDefaultRecipient();
         let pickerGoal = 'self';
         let pickerBudget = 3000;
+        let previewItem = null;
 
         /* SUBTLE WEB AUDIO SOUND EFFECTS */
         let soundEnabled = true;
@@ -1046,7 +1404,33 @@
             showToast(soundEnabled ? 'Звуковые эффекты включены' : 'Беззвучный режим');
         }
 
-        /* PROMO COUNTDOWN TIMER */
+        function startChannelPulseRotation() {
+            const el = document.getElementById('tg-channel-pulse-text');
+            if (!el || CHANNEL_UPDATES.length < 2) return;
+            let idx = 0;
+            setInterval(() => {
+                el.classList.add('is-switching');
+                setTimeout(() => {
+                    idx = (idx + 1) % CHANNEL_UPDATES.length;
+                    el.textContent = CHANNEL_UPDATES[idx];
+                    el.classList.remove('is-switching');
+                }, 320);
+            }, 4600);
+        }
+
+        function toggleFaqItem(btnEl) {
+            triggerHaptic('light');
+            const card = btnEl.closest('.faq-card');
+            if (!card) return;
+            const wasOpen = card.classList.contains('is-open');
+            document.querySelectorAll('#faq-accordion-list .faq-card.is-open').forEach(item => {
+                item.classList.remove('is-open');
+            });
+            if (!wasOpen) {
+                card.classList.add('is-open');
+            }
+        }
+
         function startPromoCountdown() {
             const textEl = document.getElementById('promo-countdown-text');
             if (!textEl) return;
@@ -1146,19 +1530,20 @@
         }
 
         function toggleFavorite(event, itemId) {
-            event.stopPropagation();
+            if (event) event.stopPropagation();
             triggerHaptic('light');
-            const rect = event.currentTarget.getBoundingClientRect();
+            const rect = event && event.currentTarget ? event.currentTarget.getBoundingClientRect() : null;
             if (favoritesSet.has(itemId)) {
                 favoritesSet.delete(itemId);
                 showToast('Убрано из избранного');
             } else {
                 favoritesSet.add(itemId);
-                spawnNeonBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16, '#fb7185');
+                if (rect) spawnNeonBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16, '#fb7185');
                 showToast('Добавлено в избранное ❤️');
             }
             persistFavorites();
             renderProducts();
+            updatePreviewFavoriteIcon();
         }
 
         function renderProfileFavorites() {
@@ -1166,16 +1551,16 @@
             const countLbl = document.getElementById('profile-fav-count-label');
             if (!container) return;
 
-            const favItems = catalogItems.filter(i => favoritesSet.has(i.id));
+            const favItems = catalogItems.filter(i => favoritesSet.has(i.id) && (NFT_AVAILABLE || i.category !== 'nft'));
             if (countLbl) countLbl.textContent = `${favItems.length} шт.`;
 
             if (favItems.length === 0) {
-                container.innerHTML = `<p class="text-[11px] text-slate-400 py-1">Нажмите ❤️ на карточке любого товара на витрине, чтобы сохранить его здесь.</p>`;
+                container.innerHTML = `<p class="text-[11px] text-slate-400 py-1">Нажмите ❤️ на карточке товара на витрине, чтобы сохранить его здесь.</p>`;
                 return;
             }
 
             container.innerHTML = favItems.map(item => `
-                <button type="button" onclick="openCheckout('${esc(item.id)}')" class="shrink-0 w-36 bg-abyss/90 hover:bg-abyss border border-cyan-300/20 hover:border-neonCyan rounded-2xl p-2.5 text-left space-y-1 transition">
+                <button type="button" onclick="openPreview('${esc(item.id)}')" class="shrink-0 w-36 bg-abyss/90 hover:bg-abyss border border-cyan-300/20 hover:border-neonCyan rounded-2xl p-2.5 text-left space-y-1 transition">
                     <span class="text-[9px] font-display font-bold uppercase text-iceBlue block truncate">${esc(item.badge)}</span>
                     <p class="font-display text-xs font-extrabold text-white truncate">${esc(item.title)}</p>
                     <p class="font-mono text-[11px] font-bold text-neonCyan">${item.priceKgs.toLocaleString('ru-RU')} сом →</p>
@@ -1190,7 +1575,7 @@
             const rect = event.currentTarget.getBoundingClientRect();
             spawnNeonBurst(rect.left + rect.width * 0.7, rect.top + rect.height * 0.4, 28, '#22d3ee');
             spawnSnowCrumbleAt(rect.left + rect.width * 0.5, rect.top + rect.height * 0.6, 20);
-            showToast('🎅 С Наступающим! Промокод ZIMAKRAK даёт -20%');
+            showToast('🎅 Промокод ZIMAKRAK даёт -20% от 1000 сом');
         }
 
         function copyPromoQuick() {
@@ -1200,6 +1585,14 @@
                 navigator.clipboard.writeText(code).catch(() => {});
             }
             showToast('Промокод ZIMAKRAK скопирован (-20% от 1000 сом)');
+        }
+
+        function copyTgChannelLink() {
+            triggerHaptic('light');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(CHANNEL_URL).catch(() => {});
+            }
+            showToast('Ссылка t.me/krakenswaka скопирована');
         }
 
         function copyProfileUsername() {
@@ -1255,19 +1648,20 @@
             const box = document.getElementById('smart-picker-result');
             if (!box) return;
 
-            const pool = catalogItems.filter(i => i.priceKgs <= pickerBudget);
+            const available = catalogItems.filter(i => NFT_AVAILABLE || i.category !== 'nft');
+            const pool = available.filter(i => i.priceKgs <= pickerBudget);
             const preferred = pickerGoal === 'gift'
-                ? [...pool].reverse().find(i => i.category === 'premium' || i.category === 'nft') || pool[pool.length - 1]
+                ? [...pool].reverse().find(i => i.category === 'premium') || pool[pool.length - 1]
                 : [...pool].reverse().find(i => i.category === 'stars') || pool[pool.length - 1];
 
-            const pick = preferred || catalogItems[0];
+            const pick = preferred || available[0];
             box.innerHTML = `
                 <div class="min-w-0">
                     <p class="text-[10px] text-slate-400">${pickerGoal === 'gift' ? '🎁 Рекомендуемый подарок' : '⚡ Оптимальный выбор'}</p>
                     <p class="font-display text-xs font-extrabold text-white truncate">${esc(pick.title)} · <span class="text-neonCyan">${pick.priceKgs.toLocaleString('ru-RU')} сом</span></p>
                 </div>
-                <button type="button" onclick="openCheckout('${esc(pick.id)}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-cyan-400/20 border border-cyan-300/35 text-[11px] font-bold text-iceBlue hover:bg-cyan-400/30 transition">
-                    Взять
+                <button type="button" onclick="openPreview('${esc(pick.id)}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-cyan-400/20 border border-cyan-300/35 text-[11px] font-bold text-iceBlue hover:bg-cyan-400/30 transition">
+                    Смотреть
                 </button>
             `;
         }
@@ -1478,6 +1872,91 @@
             } catch (e) {}
         }
 
+        /* TELEGRAM SPOILER PARTICLES FOR QR */
+        let qrSpoilerMasked = true;
+        let qrSpoilerAnimId = null;
+
+        function initQrSpoilerParticles() {
+            const canvas = document.getElementById('qr-spoiler-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const size = 96;
+            canvas.width = size;
+            canvas.height = size;
+
+            const dots = Array.from({ length: 68 }, () => ({
+                x: Math.random() * size,
+                y: Math.random() * size,
+                vx: (Math.random() - 0.5) * 0.55,
+                vy: (Math.random() - 0.5) * 0.55,
+                r: Math.random() * 1.45 + 0.55,
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.08 + 0.03,
+                isCyan: Math.random() > 0.32
+            }));
+
+            if (qrSpoilerAnimId) cancelAnimationFrame(qrSpoilerAnimId);
+
+            function drawSpoiler() {
+                ctx.clearRect(0, 0, size, size);
+                if (qrSpoilerMasked) {
+                    for (let i = 0; i < dots.length; i++) {
+                        const d = dots[i];
+                        d.x += d.vx;
+                        d.y += d.vy;
+                        d.phase += d.speed;
+
+                        if (d.x < 0) d.x = size;
+                        if (d.x > size) d.x = 0;
+                        if (d.y < 0) d.y = size;
+                        if (d.y > size) d.y = 0;
+
+                        const alpha = 0.25 + ((Math.sin(d.phase) + 1) * 0.375);
+                        ctx.beginPath();
+                        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                        ctx.fillStyle = d.isCyan
+                            ? `rgba(165, 243, 252, ${alpha.toFixed(2)})`
+                            : `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+                        ctx.fill();
+                    }
+                }
+                qrSpoilerAnimId = requestAnimationFrame(drawSpoiler);
+            }
+            drawSpoiler();
+        }
+
+        function resetQrSpoiler() {
+            qrSpoilerMasked = true;
+            const box = document.getElementById('qr-spoiler-container');
+            const remaskBtn = document.getElementById('qr-remask-btn');
+            if (box) box.classList.add('is-masked');
+            if (remaskBtn) remaskBtn.classList.add('hidden');
+            initQrSpoilerParticles();
+        }
+
+        function toggleQrSpoiler(event) {
+            if (!qrSpoilerMasked) return;
+            if (event) event.stopPropagation();
+            qrSpoilerMasked = false;
+            triggerHaptic('medium');
+            playUiTone('chime');
+
+            const box = document.getElementById('qr-spoiler-container');
+            const remaskBtn = document.getElementById('qr-remask-btn');
+            if (box) {
+                box.classList.remove('is-masked');
+                const rect = box.getBoundingClientRect();
+                spawnNeonBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26, '#22d3ee');
+            }
+            if (remaskBtn) remaskBtn.classList.remove('hidden');
+        }
+
+        function remaskQrSpoiler(event) {
+            if (event) event.stopPropagation();
+            triggerHaptic('light');
+            resetQrSpoiler();
+        }
+
         /* STARS CONFIGURATOR LOGIC */
         const STARS_RATE_CENTS = 185;
         const starsPrice = (n) => Math.ceil((n * STARS_RATE_CENTS) / 100);
@@ -1529,25 +2008,111 @@
                 return;
             }
             const kgs = starsPrice(count);
-            openCheckoutCustom({
+            openPreviewCustom({
                 id: 'stars_custom_' + count,
                 category: 'stars',
                 badge: 'Stars · Свой пакет',
                 title: `${count.toLocaleString('ru-RU')} Telegram Stars`,
                 subtitle: 'Индивидуальное пополнение',
+                description: `Индивидуальный пакет на ${count.toLocaleString('ru-RU')} звёзд Telegram. Официальная отправка по @username без входа в аккаунт.`,
+                perks: ['Точное количество звёзд', 'Зачисление по @username', 'Оплата через О!Деньги', 'Чек и поддержка 24/7'],
                 priceKgs: kgs,
                 iconSvg: catalogItems[1].iconSvg
             });
         }
 
         const catalogItems = [
-            { id: 'stars_100', category: 'stars', imagePath: 'images/stars_100.png', badge: 'Stars · Хит', title: '100 Telegram Stars', subtitle: 'Мгновенное пополнение', priceKgs: 185, accent: 'from-cyan-400/20 to-amber-500/10 border-cyan-300/35', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 6L39.8 21.8L57.2 24.3L44.6 36.6L47.6 54L32 45.8L16.4 54L19.4 36.6L6.8 24.3L24.2 21.8L32 6Z" fill="#FACC15" stroke="#FFFFFF" stroke-width="1.8"/></svg>` },
-            { id: 'stars_500', category: 'stars', imagePath: 'images/stars_500.png', badge: 'Stars · Выгодно', title: '500 Telegram Stars', subtitle: 'Для подарков и ботов', priceKgs: 910, accent: 'from-cyan-400/25 to-yellow-500/10 border-cyan-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 6L39.8 21.8L57.2 24.3L44.6 36.6L47.6 54L32 45.8L16.4 54L19.4 36.6L6.8 24.3L24.2 21.8L32 6Z" fill="#FDE047" stroke="#FFFFFF" stroke-width="2"/></svg>` },
-            { id: 'stars_1000', category: 'stars', imagePath: 'images/stars_1000.png', badge: 'Stars · Pro', title: '1 000 Telegram Stars', subtitle: 'Бонус +2% к скорости', priceKgs: 1790, accent: 'from-cyan-400/25 to-amber-500/15 border-cyan-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 4L40.5 21L59 23.7L45.5 36.8L48.7 55.3L32 46.5L15.3 55.3L18.5 36.8L5 23.7L23.5 21L32 4Z" fill="#F59E0B" stroke="#E0F2FE" stroke-width="2"/></svg>` },
-            { id: 'stars_2500', category: 'stars', imagePath: 'images/stars_2500.png', badge: 'Stars · VIP', title: '2 500 Telegram Stars', subtitle: 'Максимальный пакет', priceKgs: 4400, accent: 'from-cyan-300/30 to-purple-500/15 border-iceBlue/50', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 4L40.5 21L59 23.7L45.5 36.8L48.7 55.3L32 46.5L15.3 55.3L18.5 36.8L5 23.7L23.5 21L32 4Z" fill="#22D3EE" stroke="#FFFFFF" stroke-width="2.2"/></svg>` },
-            { id: 'prem_3m', category: 'premium', imagePath: 'images/prem_3m.png', badge: 'Premium · 3 мес.', title: 'Telegram Premium 3 мес.', subtitle: 'Подарком по @username', priceKgs: 1150, accent: 'from-indigo-500/25 to-cyan-400/15 border-cyan-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#8B5CF6" stroke="#E0F2FE" stroke-width="2"/></svg>` },
-            { id: 'prem_6m', category: 'premium', imagePath: 'images/prem_6m.png', badge: 'Premium · 6 мес.', title: 'Telegram Premium 6 мес.', subtitle: 'Зимняя скидка 15%', priceKgs: 1650, accent: 'from-fuchsia-500/25 to-cyan-500/15 border-cyan-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#D946EF" stroke="#FFFFFF" stroke-width="2"/></svg>` },
-            { id: 'prem_12m', category: 'premium', imagePath: 'images/prem_12m.png', badge: 'Premium · 1 год', title: 'Telegram Premium 12 мес.', subtitle: 'Лучшая цена в КР', priceKgs: 2890, accent: 'from-cyan-400/30 to-purple-600/20 border-iceBlue/50', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,4 58,24 48,58 16,58 6,24" fill="#A5F3FC" stroke="#FFFFFF" stroke-width="2"/></svg>` },
+            {
+                id: 'stars_100',
+                category: 'stars',
+                imagePath: 'images/stars_100.png',
+                badge: 'Stars · Хит',
+                title: '100 Telegram Stars',
+                subtitle: 'Мгновенное пополнение',
+                description: 'Стартовый пакет на 100 звёзд Telegram. Отлично подходит для реакций, подарков друзьям и оплаты мини-приложений.',
+                perks: ['Выдача за 2–15 минут', 'Без входа в аккаунт', 'Подарком по @username', 'Поддержка 24/7'],
+                priceKgs: 185,
+                accent: 'from-cyan-400/20 to-amber-500/10 border-cyan-300/35',
+                iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 6L39.8 21.8L57.2 24.3L44.6 36.6L47.6 54L32 45.8L16.4 54L19.4 36.6L6.8 24.3L24.2 21.8L32 6Z" fill="#FACC15" stroke="#FFFFFF" stroke-width="1.8"/></svg>`
+            },
+            {
+                id: 'stars_500',
+                category: 'stars',
+                imagePath: 'images/stars_500.png',
+                badge: 'Stars · Выгодно',
+                title: '500 Telegram Stars',
+                subtitle: 'Для подарков и ботов',
+                description: 'Самый популярный пакет в Kraken Shop KG. Хватит на серию подарков в Telegram или активное использование в играх и ботах.',
+                perks: ['Выгоднее базового курса', 'Мгновенная обработка', 'Можно отправить другу', 'Оплата по О!Деньги QR'],
+                priceKgs: 910,
+                accent: 'from-cyan-400/25 to-yellow-500/10 border-cyan-300/40',
+                iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 6L39.8 21.8L57.2 24.3L44.6 36.6L47.6 54L32 45.8L16.4 54L19.4 36.6L6.8 24.3L24.2 21.8L32 6Z" fill="#FDE047" stroke="#FFFFFF" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'stars_1000',
+                category: 'stars',
+                imagePath: 'images/stars_1000.png',
+                badge: 'Stars · Pro',
+                title: '1 000 Telegram Stars',
+                subtitle: 'Бонус +2% к скорости',
+                description: 'Увеличенный пакет на 1 000 Telegram Stars с приоритетной очередью выдачи. Подходит промокод ZIMAKRAK на скидку 20%.',
+                perks: ['Доступен промокод -20%', 'Приоритетная очередь', 'Официальное пополнение', 'Гарантия по чеку'],
+                priceKgs: 1790,
+                accent: 'from-cyan-400/25 to-amber-500/15 border-cyan-300/40',
+                iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 4L40.5 21L59 23.7L45.5 36.8L48.7 55.3L32 46.5L15.3 55.3L18.5 36.8L5 23.7L23.5 21L32 4Z" fill="#F59E0B" stroke="#E0F2FE" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'stars_2500',
+                category: 'stars',
+                imagePath: 'images/stars_2500.png',
+                badge: 'Stars · VIP',
+                title: '2 500 Telegram Stars',
+                subtitle: 'Максимальный пакет',
+                description: 'Максимальный готовый пакет для коллекционеров подарков и активных пользователей Telegram. Максимальная экономия в сомах.',
+                perks: ['VIP скорость выдачи', 'Работает промокод -20%', 'Без комиссии за перевод', 'Статус VIP в профиле'],
+                priceKgs: 4400,
+                accent: 'from-cyan-300/30 to-purple-500/15 border-iceBlue/50',
+                iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 4L40.5 21L59 23.7L45.5 36.8L48.7 55.3L32 46.5L15.3 55.3L18.5 36.8L5 23.7L23.5 21L32 4Z" fill="#22D3EE" stroke="#FFFFFF" stroke-width="2.2"/></svg>`
+            },
+            {
+                id: 'prem_3m',
+                category: 'premium',
+                imagePath: 'images/prem_3m.png',
+                badge: 'Premium · 3 мес.',
+                title: 'Telegram Premium 3 мес.',
+                subtitle: 'Подарком по @username',
+                description: 'Подписка Telegram Premium на 3 месяца в виде официального подарка. Открывает загрузку до 4 ГБ, расшифровку голосовых и премиум-стикеры.',
+                perks: ['Официальный подарок TG', 'Работает промокод -20%', 'Без передачи пароля', 'Активация за пару минут'],
+                priceKgs: 1150,
+                accent: 'from-indigo-500/25 to-cyan-400/15 border-cyan-300/40',
+                iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#8B5CF6" stroke="#E0F2FE" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'prem_6m',
+                category: 'premium',
+                imagePath: 'images/prem_6m.png',
+                badge: 'Premium · 6 мес.',
+                title: 'Telegram Premium 6 мес.',
+                subtitle: 'Зимняя скидка 15%',
+                description: 'Полугодовая подписка Telegram Premium со скидкой. Все функции без рекламы, ускоренная загрузка файлов и значок у ника.',
+                perks: ['Выгода 15% от месяца', 'Доступен промокод -20%', 'Можно подарить другу', 'Быстрая активация'],
+                priceKgs: 1650,
+                accent: 'from-fuchsia-500/25 to-cyan-500/15 border-cyan-300/40',
+                iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#D946EF" stroke="#FFFFFF" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'prem_12m',
+                category: 'premium',
+                imagePath: 'images/prem_12m.png',
+                badge: 'Premium · 1 год',
+                title: 'Telegram Premium 12 мес.',
+                subtitle: 'Лучшая цена в КР',
+                description: 'Годовой Telegram Premium по лучшей цене в Кыргызстане. Целый год без ограничений по папкам, каналам, облаку и скорости.',
+                perks: ['Лучший курс за 12 мес.', 'Работает промокод -20%', 'Официальная гарантия', 'VIP статус в магазине'],
+                priceKgs: 2890,
+                accent: 'from-cyan-400/30 to-purple-600/20 border-iceBlue/50',
+                iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,4 58,24 48,58 16,58 6,24" fill="#A5F3FC" stroke="#FFFFFF" stroke-width="2"/></svg>`
+            },
             { id: 'nft_pepe', category: 'nft', imagePath: 'images/nft_pepe.png', badge: 'NFT · Legendary', title: 'Plush Pepe (NFT)', subtitle: 'Улучшенный подарок TON', priceKgs: 14500, accent: 'from-emerald-500/25 to-cyan-400/15 border-cyan-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><rect x="10" y="14" width="44" height="38" rx="14" fill="#10B981" stroke="#E0F2FE" stroke-width="2"/></svg>` },
             { id: 'nft_cap', category: 'nft', imagePath: 'images/nft_cap.png', badge: 'NFT · Mythic', title: "Durov's Cap (NFT)", subtitle: 'Редкий коллекционный скин', priceKgs: 9800, accent: 'from-cyan-400/30 to-indigo-500/15 border-iceBlue/45', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M14 36C14 23 22 16 32 16C42 16 50 23 50 36H14Z" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="2"/></svg>` },
             { id: 'nft_shard', category: 'nft', imagePath: 'images/nft_shard.png', badge: 'NFT · Epic', title: 'Astral Shard (NFT)', subtitle: 'Передача на кошелёк / TG', priceKgs: 4200, accent: 'from-violet-500/25 to-cyan-400/15 border-cyan-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 48,30 32,58 16,30" fill="#A855F7" stroke="#FFFFFF" stroke-width="2"/></svg>` }
@@ -1579,11 +2144,21 @@
 
         function openExternalTelegram(url) {
             if (!url) {
-                showToast('Ссылка на бота пока не задана');
+                showToast('Ссылка на Telegram пока не задана');
                 return;
             }
             if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
             else window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function openTgChannel() {
+            triggerHaptic('light');
+            openExternalTelegram(CHANNEL_URL);
+        }
+
+        function openSupportOrBot() {
+            triggerHaptic('light');
+            openExternalTelegram(SUPPORT_LINK || CHANNEL_URL);
         }
 
         function openSupport() {
@@ -1598,7 +2173,7 @@
                 return;
             }
             const link = `https://t.me/${BOT_USERNAME}?start=ref_${currentUser.id || ''}`;
-            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('Kraken Shop KG — Stars, Premium и NFT по курсу КР')}`;
+            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('Kraken Shop KG — Stars и Premium по курсу КР')}`;
             openExternalTelegram(shareUrl);
         }
 
@@ -1606,7 +2181,7 @@
             triggerHaptic('light');
             if (tg && tg.close) tg.close();
             else if (BOT_USERNAME) openExternalTelegram(`https://t.me/${BOT_USERNAME}`);
-            else showToast('Откройте чат с ботом в Telegram');
+            else openExternalTelegram(CHANNEL_URL);
         }
 
         function replaySplash() {
@@ -1656,14 +2231,28 @@
 
         function renderProducts() {
             const grid = document.getElementById('products-grid');
+            const nftBanner = document.getElementById('nft-unavailable-banner');
+            const toolbar = document.getElementById('catalog-toolbar');
             if (!grid) return;
+
+            const showNftError = activeCategory === 'nft' && !NFT_AVAILABLE;
+            if (nftBanner) nftBanner.classList.toggle('hidden', !showNftError);
+            if (toolbar) toolbar.classList.toggle('hidden', showNftError);
+
+            if (showNftError) {
+                grid.innerHTML = '';
+                refreshIcons();
+                return;
+            }
 
             const searchVal = (document.getElementById('catalog-search-input')?.value || '').trim().toLowerCase();
             const sortVal = document.getElementById('catalog-sort-select')?.value || 'default';
 
-            let list = activeCategory === 'all'
-                ? [...catalogItems]
-                : catalogItems.filter(item => item.category === activeCategory);
+            let list = catalogItems.filter(item => {
+                if (!NFT_AVAILABLE && item.category === 'nft') return false;
+                if (activeCategory !== 'all' && item.category !== activeCategory) return false;
+                return true;
+            });
 
             if (searchVal) {
                 list = list.filter(item =>
@@ -1693,7 +2282,7 @@
                 const imgSrc = customUploadedImages[item.id] || item.imagePath;
                 const isFav = favoritesSet.has(item.id);
                 return `
-                <div onclick="openCheckout('${esc(item.id)}')"
+                <div onclick="openPreview('${esc(item.id)}')"
                      onpointermove="handleCardTilt(event, this)"
                      onpointerenter="crumbleCardSnow(this)"
                      onpointerleave="resetCardTilt(this)"
@@ -1722,16 +2311,117 @@
                     <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between relative z-10">
                         <div>
                             <p class="font-display text-sm font-black text-white">${item.priceKgs.toLocaleString('ru-RU')} сом</p>
-                            <p class="text-[10px] font-semibold text-iceBlue">О!Деньги</p>
+                            <p class="text-[10px] font-semibold text-iceBlue">Осмотр · О!Деньги</p>
                         </div>
                         <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400/25 to-purple-500/25 border border-cyan-300/40 text-neonCyan flex items-center justify-center">
-                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            <i data-lucide="eye" class="w-4 h-4"></i>
                         </span>
                     </div>
                 </div>
                 `;
             }).join('');
             refreshIcons();
+        }
+
+        /* PRODUCT PREVIEW MODAL (STEP 1 BEFORE PAYMENT) */
+        function openPreview(itemId) {
+            const item = catalogItems.find(i => i.id === itemId);
+            if (!item) return;
+            if (!NFT_AVAILABLE && item.category === 'nft') {
+                setCategory('nft');
+                showToast('NFT подарки временно недоступны');
+                return;
+            }
+            openPreviewCustom(item);
+        }
+
+        function openPreviewCustom(item) {
+            triggerHaptic('light');
+            previewItem = item;
+
+            const badgeEl = document.getElementById('preview-badge');
+            const titleEl = document.getElementById('preview-title');
+            const subEl = document.getElementById('preview-subtitle');
+            const priceEl = document.getElementById('preview-price');
+            const descEl = document.getElementById('preview-description');
+            const imgBox = document.getElementById('preview-image-box');
+            const perksBox = document.getElementById('preview-perks');
+
+            if (badgeEl) badgeEl.textContent = item.badge;
+            if (titleEl) titleEl.textContent = item.title;
+            if (subEl) subEl.textContent = item.subtitle;
+            if (priceEl) priceEl.textContent = `${Number(item.priceKgs).toLocaleString('ru-RU')} сом`;
+            if (descEl) {
+                descEl.textContent = item.description || 'Официальная доставка в Telegram по @username после подтверждения оплаты через О!Деньги.';
+            }
+
+            if (imgBox) {
+                const customImg = item.id ? (customUploadedImages[item.id] || item.imagePath) : null;
+                const fallbackSvg = item.iconSvg || catalogItems[0].iconSvg;
+                imgBox.innerHTML = customImg
+                    ? `<img src="${esc(customImg)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain rounded-2xl drop-shadow-[0_10px_25px_rgba(34,211,238,0.35)]"><div style="display:none;" class="w-full h-full items-center justify-center scale-150">${fallbackSvg}</div>`
+                    : `<div class="w-full h-full flex items-center justify-center scale-150">${fallbackSvg}</div>`;
+            }
+
+            if (perksBox) {
+                const perks = item.perks || ['Быстрая выдача в TG', 'Без входа в аккаунт', 'Оплата через О!Деньги', 'Чек и гарантия'];
+                perksBox.innerHTML = perks.map(p => `
+                    <div class="bg-abyss/80 border border-cyan-300/15 rounded-xl px-2.5 py-2 flex items-center gap-1.5 text-slate-200">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+                        <span class="truncate">${esc(p)}</span>
+                    </div>
+                `).join('');
+            }
+
+            updatePreviewFavoriteIcon();
+
+            const modal = document.getElementById('preview-modal');
+            const backdrop = document.getElementById('preview-backdrop');
+            const panel = document.getElementById('preview-panel');
+            if (modal && backdrop && panel) {
+                modal.classList.remove('hidden');
+                syncBackButton(true);
+                refreshIcons();
+                requestAnimationFrame(() => {
+                    backdrop.classList.remove('opacity-0');
+                    panel.classList.remove('translate-y-full');
+                });
+            }
+        }
+
+        function updatePreviewFavoriteIcon() {
+            const btn = document.getElementById('preview-fav-btn');
+            if (!btn || !previewItem) return;
+            const isFav = favoritesSet.has(previewItem.id);
+            btn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 ${isFav ? 'text-rose-400 fill-rose-400' : ''}"></i>`;
+            refreshIcons();
+        }
+
+        function togglePreviewFavorite() {
+            if (!previewItem) return;
+            toggleFavorite(null, previewItem.id);
+        }
+
+        function closePreview(keepBackBtn = false) {
+            if (!keepBackBtn) syncBackButton(false);
+            const modal = document.getElementById('preview-modal');
+            const backdrop = document.getElementById('preview-backdrop');
+            const panel = document.getElementById('preview-panel');
+            if (!modal || !backdrop || !panel) return;
+            backdrop.classList.add('opacity-0');
+            panel.classList.add('translate-y-full');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 280);
+        }
+
+        function proceedFromPreviewToCheckout() {
+            if (!previewItem) return;
+            const itemToBuy = previewItem;
+            closePreview(true);
+            setTimeout(() => {
+                openCheckoutCustom(itemToBuy);
+            }, 140);
         }
 
         function openPhotoManager() {
@@ -1910,7 +2600,13 @@
 
         function openCheckout(itemId, presetRecipient = '') {
             const item = catalogItems.find(i => i.id === itemId);
-            if (item) openCheckoutCustom(item, presetRecipient);
+            if (!item) return;
+            if (!NFT_AVAILABLE && item.category === 'nft') {
+                setCategory('nft');
+                showToast('NFT подарки временно недоступны');
+                return;
+            }
+            openCheckoutCustom(item, presetRecipient);
         }
 
         function openCheckoutCustom(item, presetRecipient = '') {
@@ -1956,6 +2652,7 @@
             if (modalBadge) modalBadge.textContent = item.badge;
             if (modalTitle) modalTitle.textContent = item.title;
             updateCheckoutPrices();
+            resetQrSpoiler();
 
             const modal = document.getElementById('checkout-modal');
             const backdrop = document.getElementById('checkout-backdrop');
@@ -1976,12 +2673,22 @@
             try { show ? tg.BackButton.show() : tg.BackButton.hide(); } catch (e) {}
         }
 
+        function handleBackAction() {
+            const checkoutModal = document.getElementById('checkout-modal');
+            const previewModal = document.getElementById('preview-modal');
+            if (checkoutModal && !checkoutModal.classList.contains('hidden')) {
+                closeCheckout();
+            } else if (previewModal && !previewModal.classList.contains('hidden')) {
+                closePreview();
+            }
+        }
+
         if (tg && tg.BackButton) {
-            try { tg.BackButton.onClick(() => closeCheckout()); } catch (e) {}
+            try { tg.BackButton.onClick(() => handleBackAction()); } catch (e) {}
         }
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeCheckout();
+            if (e.key === 'Escape') handleBackAction();
         });
 
         function closeCheckout() {
@@ -2258,6 +2965,7 @@
             syncSavedRecipientUI();
             renderProfileFavorites();
             startPromoCountdown();
+            startChannelPulseRotation();
 
             if (SUPPORT_LINK) {
                 const supportBtn = document.getElementById('support-btn');
