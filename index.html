@@ -12,7 +12,7 @@
     <script src="https://unpkg.com/lucide@0.469.0"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=VT323&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -22,6 +22,7 @@
                     fontFamily: {
                         sans: ['Plus Jakarta Sans', 'sans-serif'],
                         display: ['Space Grotesk', 'sans-serif'],
+                        retro: ['VT323', 'monospace'],
                     },
                     colors: {
                         abyss: '#02050e',
@@ -258,7 +259,6 @@
             transform: scale(1.16) rotate(-12deg);
         }
 
-        /* Telegram Spoiler Effect for QR Code */
         .qr-spoiler-box {
             position: relative;
             cursor: pointer;
@@ -292,7 +292,6 @@
             transform: scale(1.08);
         }
 
-        /* Smooth FAQ Accordion using CSS Grid */
         .faq-card {
             transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
         }
@@ -329,7 +328,6 @@
             color: #22d3ee;
         }
 
-        /* Smooth Telegram Channel Feed Pill Transition */
         .tg-feed-text {
             transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -337,36 +335,6 @@
             opacity: 0;
             transform: translateY(5px);
         }
-
-        @keyframes appleRingDraw {
-            0% { stroke-dashoffset: 188; transform: scale(0.82) rotate(-45deg); opacity: 0.3; }
-            60% { opacity: 1; transform: scale(1.04) rotate(0deg); }
-            100% { stroke-dashoffset: 0; transform: scale(1) rotate(0deg); opacity: 1; }
-        }
-        @keyframes appleCheckDraw {
-            0% { stroke-dashoffset: 64; opacity: 0; }
-            45% { opacity: 1; }
-            100% { stroke-dashoffset: 0; opacity: 1; }
-        }
-        @keyframes appleRippleWave {
-            0% { transform: scale(0.75); opacity: 0.75; }
-            100% { transform: scale(1.85); opacity: 0; }
-        }
-        @keyframes receiptSlideUp {
-            0% { opacity: 0; transform: translateY(18px) scale(0.96); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .apple-ring-path { stroke-dasharray: 188; stroke-dashoffset: 188; transform-origin: center; }
-        .apple-check-path { stroke-dasharray: 64; stroke-dashoffset: 64; }
-        .apple-pay-confirmed .apple-ring-path { animation: appleRingDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        .apple-pay-confirmed .apple-check-path { animation: appleCheckDraw 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards; }
-        .apple-ripple {
-            position: absolute; inset: -6px; border-radius: 9999px;
-            border: 2px solid rgba(52, 211, 153, 0.55); pointer-events: none; opacity: 0;
-        }
-        .apple-pay-confirmed .apple-ripple { animation: appleRippleWave 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards; }
-        .apple-pay-confirmed .receipt-reveal { animation: receiptSlideUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both; }
 
         .bottom-sheet-backdrop { transition: opacity 0.3s ease; }
         .bottom-sheet-panel { transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -377,6 +345,101 @@
         @keyframes tabReveal {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* POS TERMINAL & RETRO CONSOLE STYLES */
+        .pos-body {
+            background: linear-gradient(160deg, #3b3f47 0%, #24272d 42%, #17191e 100%);
+            box-shadow:
+                0 24px 48px rgba(0, 0, 0, 0.75),
+                inset 0 1px 1px rgba(255, 255, 255, 0.22),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .pos-lcd {
+            background: linear-gradient(180deg, #d5d9df 0%, #c4c9d1 100%);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.15);
+            border: 2px solid #181a1f;
+        }
+        .pos-key {
+            background: linear-gradient(180deg, #4b5059 0%, #343840 100%);
+            box-shadow: 0 3px 0 #16181d, inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+        }
+        .pos-key:active, .pos-key.is-pressed {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #16181d, inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            filter: brightness(1.18);
+        }
+        .pos-key-red {
+            background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+            box-shadow: 0 3px 0 #7f1d1d, inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .pos-key-red:active, .pos-key-red.is-pressed {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #7f1d1d;
+        }
+        .pos-key-yellow {
+            background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
+            box-shadow: 0 3px 0 #713f12, inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+        .pos-key-yellow:active, .pos-key-yellow.is-pressed {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #713f12;
+        }
+        .pos-key-green {
+            background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+            box-shadow: 0 3px 0 #14532d, inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+        .pos-key-green:active, .pos-key-green.is-pressed {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #14532d;
+        }
+
+        .odengi-card {
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 52%, #4c1d95 100%);
+            box-shadow: 0 14px 28px rgba(236, 72, 153, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+            cursor: pointer;
+        }
+        .odengi-card.is-tapping {
+            transform: translateY(-28px) scale(0.94) rotate(-4deg);
+            box-shadow: 0 24px 36px rgba(34, 211, 238, 0.45);
+        }
+
+        .retro-console-screen {
+            background: radial-gradient(circle at center, #0d2416 0%, #050d08 100%);
+            border: 3px solid #2b332e;
+            box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.85), 0 0 28px rgba(74, 222, 128, 0.16);
+            position: relative;
+            overflow: hidden;
+        }
+        .retro-console-screen::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(134, 239, 172, 0.05) 0px,
+                rgba(134, 239, 172, 0.05) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 2;
+        }
+        @keyframes retroBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .retro-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 14px;
+            background: #4ade80;
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: retroBlink 0.9s infinite;
         }
     </style>
 </head>
@@ -1012,13 +1075,11 @@
                 </div>
             </div>
 
-            <!-- Large Showcase Image -->
             <div class="relative h-48 rounded-3xl bg-gradient-to-b from-cyan-400/15 via-abyss to-purple-500/15 border border-cyan-300/25 flex items-center justify-center p-4 overflow-hidden">
                 <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.18),transparent_68%)] pointer-events-none"></div>
                 <div id="preview-image-box" class="relative z-10 w-36 h-36 flex items-center justify-center animate-float"></div>
             </div>
 
-            <!-- Title, Price & Description -->
             <div class="space-y-2">
                 <div class="flex items-start justify-between gap-3">
                     <div>
@@ -1035,10 +1096,8 @@
                 </p>
             </div>
 
-            <!-- Key Perks -->
             <div id="preview-perks" class="grid grid-cols-2 gap-2 text-[11px]"></div>
 
-            <!-- CTA Actions -->
             <div class="flex items-center gap-2 pt-1">
                 <button type="button" onclick="closePreview()" class="px-4 py-3.5 rounded-2xl bg-abyss border border-white/10 text-xs font-bold text-slate-300 hover:text-white transition">
                     Назад
@@ -1168,57 +1227,191 @@
                     <span>Я оплатил · Подтвердить</span>
                 </button>
             </div>
-
-            <div id="checkout-success-view" class="hidden space-y-4 text-center py-2 relative overflow-hidden">
-                <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
-                    <div class="apple-ripple"></div>
-                    <div class="w-20 h-20 rounded-full bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shadow-[0_0_30px_rgba(52,211,153,0.35)]">
-                        <svg viewBox="0 0 68 68" class="w-16 h-16 overflow-visible">
-                            <circle class="apple-ring-path" cx="34" cy="34" r="29" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
-                            <path class="apple-check-path" d="M21 35.5L29.5 44L47.5 25" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <div class="receipt-reveal space-y-1">
-                    <span class="inline-flex items-center gap-1 text-[10px] font-display font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                        Заявка сформирована
-                    </span>
-                    <h3 class="font-display text-base font-black text-white pt-1">Отправляем в бот</h3>
-                    <p id="success-subtitle" class="text-xs text-slate-300">Получатель: @username · О!Деньги</p>
-                </div>
-
-                <div class="receipt-reveal text-left bg-abyss/95 rounded-2xl p-3.5 border border-emerald-400/25 space-y-2 text-xs">
-                    <div class="flex items-center justify-between text-[11px] text-slate-400">
-                        <span>Номер заказа</span>
-                        <span id="receipt-order-id" class="font-mono text-emerald-300 font-bold">KRK-000000</span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-slate-400">Товар</span>
-                        <span id="receipt-item-title" class="font-display text-[11px] font-bold text-white text-right"></span>
-                    </div>
-                    <div id="receipt-promo-row" class="hidden flex items-center justify-between text-[11px]">
-                        <span class="text-slate-400">Промокод</span>
-                        <span id="receipt-promo-code" class="font-mono font-bold text-neonCyan"></span>
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-slate-400">Сумма</span>
-                        <span id="receipt-amount-kgs" class="font-display text-xs font-black text-emerald-300"></span>
-                    </div>
-                    <div class="flex items-center justify-between text-[11px]">
-                        <span class="text-slate-400">Время</span>
-                        <span id="receipt-timestamp" class="font-mono text-slate-300"></span>
-                    </div>
-                </div>
-
-                <button type="button" onclick="completeOrderTransfer()" class="receipt-reveal w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-abyss font-display font-extrabold text-xs shadow-lg active:scale-98 transition">
-                    Перейти в чат с ботом и отправить чек
-                </button>
-            </div>
         </div>
     </div>
 
-    <!-- 6. ADMIN PHOTO MANAGER MODAL -->
+    <!-- 6. PAYMENT HOLD -> POS TERMINAL -> RETRO CONSOLE RECEIPT FLOW -->
+    <div id="payment-flow-modal" class="fixed inset-0 z-50 hidden">
+        <div class="fixed inset-0 bg-abyss/95 backdrop-blur-md"></div>
+
+        <div class="relative z-10 min-h-screen max-w-md mx-auto flex flex-col justify-between p-4 overflow-y-auto">
+            <!-- Top bar -->
+            <div class="flex items-center justify-between py-1">
+                <span id="flow-stage-pill" class="text-[10px] font-mono font-bold uppercase px-2.5 py-1 rounded-full bg-cyan-400/15 text-iceBlue border border-cyan-300/30">
+                    STAGE 1/3 · BOT CHECK
+                </span>
+                <button type="button" onclick="closePaymentFlow()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300">
+                    Закрыть
+                </button>
+            </div>
+
+            <!-- STAGE 1: HOLD ("ПРОВЕРЯЕМ В БОТЕ ОПЛАТУ") -->
+            <div id="flow-stage-hold" class="my-auto glass-panel rounded-3xl p-5 border border-cyan-300/35 space-y-5 text-center">
+                <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full border-2 border-cyan-400/25"></div>
+                    <div class="absolute inset-0 rounded-full border-2 border-t-neonCyan border-r-purple-400 border-b-transparent border-l-transparent animate-spin"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-400/15 border border-cyan-300/30 flex items-center justify-center text-neonCyan">
+                        <i data-lucide="bot" class="w-6 h-6"></i>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <h3 class="font-display text-lg font-black text-white">Проверяем в боте оплату</h3>
+                    <p id="hold-status-subtitle" class="text-xs text-slate-300 leading-relaxed">
+                        Ожидаем подтверждение перевода О!Деньги от администратора в Telegram-боте...
+                    </p>
+                </div>
+
+                <div class="bg-abyss/90 rounded-2xl p-3.5 border border-white/10 text-left space-y-1.5 text-xs">
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Заказ</span>
+                        <span id="hold-order-id" class="font-mono font-bold text-neonCyan">KRK-000000</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Плательщик TG</span>
+                        <span id="hold-tg-holder" class="font-mono font-bold text-white">@buyer</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Сумма</span>
+                        <span id="hold-amount" class="font-display font-black text-emerald-300">0 сом</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Таймер проверки</span>
+                        <span id="hold-timer" class="font-mono text-amber-300">00:00</span>
+                    </div>
+                </div>
+
+                <div class="space-y-2 pt-1">
+                    <button type="button" onclick="adminConfirmPaymentTrigger()" class="btn-shimmer w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300 text-abyss font-display font-black text-xs shadow-[0_0_24px_rgba(52,211,153,0.35)] active:scale-98 transition inline-flex items-center justify-center gap-2">
+                        <i data-lucide="badge-check" class="w-4 h-4"></i>
+                        <span>Админ подтвердил в боте → Открыть POS</span>
+                    </button>
+                    <button type="button" onclick="sendOrderToBotNow()" class="w-full py-2.5 rounded-xl bg-abyss/90 border border-cyan-300/25 text-xs font-bold text-iceBlue hover:border-neonCyan transition">
+                        Отправить заявку / чек в чат с ботом
+                    </button>
+                </div>
+            </div>
+
+            <!-- STAGE 2: POS TERMINAL (LIKE PHOTO) + O!DENGI CARD WITH TG NAME -->
+            <div id="flow-stage-pos" class="hidden my-auto space-y-3.5">
+                <div class="pos-body w-56 mx-auto rounded-[28px] p-3.5 space-y-3">
+                    <!-- Top slot -->
+                    <div class="w-12 h-1.5 rounded-full bg-black/60 mx-auto border border-white/10"></div>
+
+                    <!-- LCD Screen matching photo style -->
+                    <div class="pos-lcd rounded-xl p-3 text-slate-900 min-h-[124px] flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between text-[9px] font-mono font-bold text-slate-700 border-b border-slate-400/50 pb-1">
+                            <span>O!DENGI POS</span>
+                            <span id="pos-lcd-state">READY</span>
+                        </div>
+
+                        <!-- Contactless hand + card graphic -->
+                        <div class="my-1.5 flex items-center justify-center gap-2">
+                            <svg class="w-16 h-12 text-slate-900" viewBox="0 0 84 56" fill="none">
+                                <path d="M18 14C12 20 12 36 18 42" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                                <path d="M24 19C20 23 20 33 24 37" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                                <path d="M30 24C28 26 28 30 30 32" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                                <circle cx="23" cy="28" r="15" stroke="currentColor" stroke-width="2"/>
+                                <rect x="44" y="18" width="24" height="16" rx="3" fill="#e2e8f0" stroke="currentColor" stroke-width="2"/>
+                                <path d="M34 32L44 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="text-center">
+                            <p id="pos-lcd-amount" class="font-mono text-xs font-black text-slate-900">910.00 KGS</p>
+                            <p id="pos-lcd-sub" class="text-[9px] font-mono text-slate-700 truncate">ПРИЛОЖИТЕ КАРТУ</p>
+                        </div>
+                    </div>
+
+                    <!-- Physical Keypad (1-9, *, 0, #, X, <, O) -->
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button type="button" data-pos-key="1" onclick="pressPosKeypad('1', this)" class="pos-key h-8 rounded-md text-[10px] font-mono font-bold text-slate-100">1 <span class="text-[7px] text-slate-300">QZ</span></button>
+                        <button type="button" data-pos-key="2" onclick="pressPosKeypad('2', this)" class="pos-key h-8 rounded-md text-[10px] font-mono font-bold text-slate-100">2 <span class="text-[7px] text-slate-300">ABC</span></button>
+                        <button type="button" data-pos-key="3" onclick="pressPosKeypad('3', this)" class="pos-key h-8 rounded-md text-[10px] font-mono font-bold text-slate-100">3 <span class="text-[7px] text-slate-300">DEF</span></button>
+
+                        <button type="button" data-pos-key="4" onclick="pressPosKeypad('4', this)" class="pos-key h-8 rounded-md text-[10px] font-mono font-bold text-slate-100">4 <span class="text-[7px] text-slate-300">GHI</span></button>
+                        <button type="button" data-pos-key="5" onclick="pressPosKeypad('5', this)" class="pos-key h-8 rounded-md text-[10px] font-mono font-bold text-slate-100">5 <span class="text-[7px] text-slate-300">JKL</span></button>
+                        <button type="button" data-pos-key="6" onclick="pressPosKeypad('6', this)" class="pos-key h-8 rounded-md text-[10px] font-mono font-bold text-slate-100">6 <span class="text-[7px] text-slate-300">MNO</span></button>
+
+                        <button type="button" data-pos-key="7" onclick="pressPosKeypad('7', this)" class="pos-key h-8 rounded-md text-[10px] font-mono font-bold text-slate-100">7 <span class="text-[7px] text-slate-300">PRS</span></button>
+                        <button type="button" data-pos-key="8" onclick="pressPosKeypad('8', this)" class="pos-key h-8 rounded-md text-[10px] font-mono font-bold text-slate-100">8 <span class="text-[7px] text-slate-300">TUV</span></button>
+                        <button type="button" data-pos-key="9" onclick="pressPosKeypad('9', this)" class="pos-key h-8 rounded-md text-[10px] font-mono font-bold text-slate-100">9 <span class="text-[7px] text-slate-300">WXY</span></button>
+
+                        <button type="button" data-pos-key="*" onclick="pressPosKeypad('*', this)" class="pos-key h-8 rounded-md text-xs font-mono font-bold text-slate-100">*</button>
+                        <button type="button" data-pos-key="0" onclick="pressPosKeypad('0', this)" class="pos-key h-8 rounded-md text-xs font-mono font-bold text-slate-100">0</button>
+                        <button type="button" data-pos-key="#" onclick="pressPosKeypad('#', this)" class="pos-key h-8 rounded-md text-xs font-mono font-bold text-slate-100">#</button>
+
+                        <button type="button" data-pos-key="X" onclick="pressPosKeypad('X', this)" class="pos-key h-7 rounded-md text-[10px] font-mono font-bold text-rose-300">✕</button>
+                        <button type="button" data-pos-key="<" onclick="pressPosKeypad('<', this)" class="pos-key h-7 rounded-md text-[10px] font-mono font-bold text-amber-200">&lt;</button>
+                        <button type="button" data-pos-key="O" onclick="pressPosKeypad('O', this)" class="pos-key h-7 rounded-md text-[10px] font-mono font-bold text-emerald-300">○</button>
+                    </div>
+
+                    <!-- Red / Yellow / Green action buttons -->
+                    <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+                        <button type="button" data-pos-key="RED" onclick="pressPosActionKey('RED', this)" title="Отмена" class="pos-key-red h-7 rounded-b-xl rounded-t-md"></button>
+                        <button type="button" data-pos-key="YELLOW" onclick="pressPosActionKey('YELLOW', this)" title="Очистить" class="pos-key-yellow h-7 rounded-b-xl rounded-t-md"></button>
+                        <button type="button" data-pos-key="GREEN" onclick="pressPosActionKey('GREEN', this)" title="Подтвердить оплату" class="pos-key-green h-7 rounded-b-xl rounded-t-md"></button>
+                    </div>
+                </div>
+
+                <!-- O!Dengi Card with exact Telegram user name -->
+                <div id="odengi-tap-card" onclick="tapCardOnPos()" class="odengi-card rounded-2xl p-4 border border-pink-200/40 relative overflow-hidden">
+                    <div class="flex items-center justify-between">
+                        <span class="font-display text-xs font-black tracking-wider uppercase text-white">О!Деньги · CARD</span>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-black/25 text-white">NFC · TAP</span>
+                    </div>
+                    <div class="my-3 flex items-center justify-between">
+                        <span class="font-mono text-xs tracking-widest text-pink-100">•••• •••• •••• 1209</span>
+                        <span id="pos-card-amount-badge" class="font-mono text-xs font-black text-white">910 сом</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/20">
+                        <span id="pos-card-tg-name" class="font-display text-xs font-black uppercase tracking-wide text-white truncate">ГОСТЬ</span>
+                        <span class="text-[10px] font-bold text-pink-100 shrink-0">Нажми карту →</span>
+                    </div>
+                </div>
+
+                <button type="button" onclick="completePosPayment()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-300 text-abyss font-display font-black text-xs shadow-lg active:scale-98 transition">
+                    Провести оплату и открыть ретро-чек
+                </button>
+            </div>
+
+            <!-- STAGE 3: FULLSCREEN RETRO CONSOLE RECEIPT -->
+            <div id="flow-stage-retro" class="hidden my-auto retro-console-screen rounded-3xl p-4 font-retro text-green-300 space-y-3">
+                <div class="relative z-10 flex items-center justify-between border-b border-green-500/35 pb-2 text-base tracking-wider">
+                    <span>[KRAKEN-OS 1994]</span>
+                    <span class="text-emerald-200">RECEIPT #01</span>
+                </div>
+
+                <div class="relative z-10 space-y-1.5 text-lg leading-tight">
+                    <p>&gt; O!DENGI PAYMENT VERIFIED... <span class="text-white">OK</span></p>
+                    <p>&gt; HOLDER : <span id="retro-tg-name" class="text-white uppercase">ГОСТЬ</span></p>
+                    <p>&gt; ORDER  : <span id="retro-order-id" class="text-cyan-300">KRK-000000</span></p>
+                    <p>&gt; ITEM   : <span id="retro-item-title" class="text-white">500 STARS</span></p>
+                    <p>&gt; TO     : <span id="retro-recipient" class="text-cyan-300">@username</span></p>
+                    <p>&gt; AMOUNT : <span id="retro-amount" class="text-emerald-200">910 COM</span></p>
+                    <p>&gt; STATUS : <span class="text-emerald-300">PAID &amp; QUEUED</span><span class="retro-cursor"></span></p>
+                </div>
+
+                <div class="relative z-10 border-t border-dashed border-green-500/40 pt-2.5 flex items-center justify-between text-sm text-green-400">
+                    <span>PRESS [START] TO EXIT</span>
+                    <span id="retro-time">00:00</span>
+                </div>
+
+                <div class="relative z-10 grid grid-cols-2 gap-2 pt-1 font-sans">
+                    <button type="button" onclick="sendOrderToBotNow()" class="py-2.5 px-3 rounded-xl bg-emerald-400 text-abyss font-display font-black text-xs active:scale-98 transition">
+                        В бот с чеком
+                    </button>
+                    <button type="button" onclick="closePaymentFlow()" class="py-2.5 px-3 rounded-xl bg-green-950/80 border border-green-400/50 text-green-200 font-display font-bold text-xs hover:bg-green-900 transition">
+                        START · В магазин
+                    </button>
+                </div>
+            </div>
+
+            <div class="h-1"></div>
+        </div>
+    </div>
+
+    <!-- 7. ADMIN PHOTO MANAGER MODAL -->
     <div id="photo-manager-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="max-w-md w-full bg-ocean border border-amber-400/40 rounded-3xl p-5 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
@@ -1311,6 +1504,7 @@
             id: null,
             username: 'kraken_buyer',
             first_name: 'Гость',
+            last_name: '',
             hasUsername: false,
             photo_url: ''
         };
@@ -1328,11 +1522,19 @@
                 currentUser = {
                     id: u.id,
                     username: u.username || '',
-                    hasUsername: Boolean(u.username),
                     first_name: u.first_name || 'Покупатель',
+                    last_name: u.last_name || '',
+                    hasUsername: Boolean(u.username),
                     photo_url: u.photo_url || ''
                 };
             }
+        }
+
+        function getTgHolderLabel() {
+            const fullName = [currentUser.first_name, currentUser.last_name].filter(Boolean).join(' ').trim();
+            if (currentUser.hasUsername && fullName) return `${fullName} (@${currentUser.username})`;
+            if (currentUser.hasUsername) return `@${currentUser.username}`;
+            return fullName || 'ГОСТЬ';
         }
 
         const insideTelegram = Boolean(tg && (tg.initData || (tg.initDataUnsafe && tg.initDataUnsafe.user)));
@@ -1347,7 +1549,6 @@
         let pickerBudget = 3000;
         let previewItem = null;
 
-        /* SUBTLE WEB AUDIO SOUND EFFECTS */
         let soundEnabled = true;
         let audioCtx = null;
 
@@ -1363,11 +1564,11 @@
                 gain.connect(audioCtx.destination);
 
                 if (type === 'success') {
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(523.25, now);
-                    osc.frequency.setValueAtTime(659.25, now + 0.08);
-                    osc.frequency.setValueAtTime(783.99, now + 0.16);
-                    gain.gain.setValueAtTime(0.05, now);
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(587.33, now);
+                    osc.frequency.setValueAtTime(783.99, now + 0.08);
+                    osc.frequency.setValueAtTime(1046.5, now + 0.16);
+                    gain.gain.setValueAtTime(0.035, now);
                     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
                     osc.start(now);
                     osc.stop(now + 0.43);
@@ -1381,8 +1582,8 @@
                     osc.stop(now + 0.26);
                 } else {
                     osc.type = 'sine';
-                    osc.frequency.setValueAtTime(580, now);
-                    osc.frequency.exponentialRampToValueAtTime(340, now + 0.05);
+                    osc.frequency.setValueAtTime(620, now);
+                    osc.frequency.exponentialRampToValueAtTime(360, now + 0.05);
                     gain.gain.setValueAtTime(0.025, now);
                     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
                     osc.start(now);
@@ -1741,7 +1942,6 @@
             }
         }
 
-        /* SNOWFALL & NEON PARTICLE BURST ENGINE */
         let snowIntensity = 'normal';
         const crumbleParticles = [];
 
@@ -1872,7 +2072,6 @@
             } catch (e) {}
         }
 
-        /* TELEGRAM SPOILER PARTICLES FOR QR */
         let qrSpoilerMasked = true;
         let qrSpoilerAnimId = null;
 
@@ -1957,7 +2156,6 @@
             resetQrSpoiler();
         }
 
-        /* STARS CONFIGURATOR LOGIC */
         const STARS_RATE_CENTS = 185;
         const starsPrice = (n) => Math.ceil((n * STARS_RATE_CENTS) / 100);
 
@@ -2323,7 +2521,6 @@
             refreshIcons();
         }
 
-        /* PRODUCT PREVIEW MODAL (STEP 1 BEFORE PAYMENT) */
         function openPreview(itemId) {
             const item = catalogItems.find(i => i.id === itemId);
             if (!item) return;
@@ -2487,6 +2684,8 @@
         let ordersHistory = loadSavedOrders();
         let isSubmitting = false;
         let pendingOrder = null;
+        let holdTimerInterval = null;
+        let holdSeconds = 0;
 
         function loadSavedOrders() {
             try {
@@ -2621,14 +2820,6 @@
             if (promoInput) promoInput.value = '';
             if (promoMsg) promoMsg.classList.add('hidden');
 
-            const successView = document.getElementById('checkout-success-view');
-            if (successView) {
-                successView.classList.remove('apple-pay-confirmed');
-                successView.classList.add('hidden');
-            }
-            const formView = document.getElementById('checkout-form-view');
-            if (formView) formView.classList.remove('hidden');
-
             const recInput = document.getElementById('recipient-input');
             if (recInput) {
                 if (presetRecipient) {
@@ -2674,9 +2865,12 @@
         }
 
         function handleBackAction() {
+            const flowModal = document.getElementById('payment-flow-modal');
             const checkoutModal = document.getElementById('checkout-modal');
             const previewModal = document.getElementById('preview-modal');
-            if (checkoutModal && !checkoutModal.classList.contains('hidden')) {
+            if (flowModal && !flowModal.classList.contains('hidden')) {
+                closePaymentFlow();
+            } else if (checkoutModal && !checkoutModal.classList.contains('hidden')) {
                 closeCheckout();
             } else if (previewModal && !previewModal.classList.contains('hidden')) {
                 closePreview();
@@ -2701,10 +2895,7 @@
             panel.classList.add('translate-y-full');
             setTimeout(() => {
                 modal.classList.add('hidden');
-                const successView = document.getElementById('checkout-success-view');
-                if (successView) successView.classList.remove('apple-pay-confirmed');
                 isSubmitting = false;
-                pendingOrder = null;
             }, 300);
         }
 
@@ -2746,16 +2937,160 @@
             return false;
         }
 
-        function completeOrderTransfer() {
-            if (!pendingOrder) {
-                closeCheckout();
-                return;
-            }
+        function sendOrderToBotNow() {
+            if (!pendingOrder) return;
             const cleanUsername = pendingOrder.recipient.replace(/^@+/, '');
             const ok = deliverOrderToBot(pendingOrder, cleanUsername);
             if (!ok) {
-                showToast('Откройте магазин через бота в Telegram для отправки заявки');
+                showToast('Заявка сохранена. Откройте магазин из бота для передачи');
             }
+        }
+
+        /* PAYMENT FLOW: STAGE 1 (HOLD) -> STAGE 2 (POS + CARD) -> STAGE 3 (RETRO CONSOLE) */
+        function setFlowStage(stage) {
+            const pill = document.getElementById('flow-stage-pill');
+            const holdEl = document.getElementById('flow-stage-hold');
+            const posEl = document.getElementById('flow-stage-pos');
+            const retroEl = document.getElementById('flow-stage-retro');
+
+            if (holdEl) holdEl.classList.toggle('hidden', stage !== 'hold');
+            if (posEl) posEl.classList.toggle('hidden', stage !== 'pos');
+            if (retroEl) retroEl.classList.toggle('hidden', stage !== 'retro');
+
+            if (pill) {
+                if (stage === 'hold') pill.textContent = 'STAGE 1/3 · ПРОВЕРКА В БОТЕ';
+                if (stage === 'pos') pill.textContent = 'STAGE 2/3 · О!ДЕНЬГИ POS';
+                if (stage === 'retro') pill.textContent = 'STAGE 3/3 · RETRO CONSOLE';
+            }
+            refreshIcons();
+        }
+
+        function openPaymentFlowForOrder(orderPayload) {
+            pendingOrder = orderPayload;
+            const holderName = getTgHolderLabel();
+
+            document.getElementById('hold-order-id').textContent = orderPayload.order_id;
+            document.getElementById('hold-tg-holder').textContent = holderName;
+            document.getElementById('hold-amount').textContent = `${Number(orderPayload.amount_kgs).toLocaleString('ru-RU')} сом`;
+
+            document.getElementById('pos-lcd-amount').textContent = `${Number(orderPayload.amount_kgs).toFixed(2)} KGS`;
+            document.getElementById('pos-lcd-state').textContent = 'READY';
+            document.getElementById('pos-lcd-sub').textContent = 'ПРИЛОЖИТЕ КАРТУ';
+            document.getElementById('pos-card-amount-badge').textContent = `${Number(orderPayload.amount_kgs).toLocaleString('ru-RU')} сом`;
+            document.getElementById('pos-card-tg-name').textContent = holderName;
+
+            const flowModal = document.getElementById('payment-flow-modal');
+            if (flowModal) {
+                flowModal.classList.remove('hidden');
+                syncBackButton(true);
+            }
+
+            setFlowStage('hold');
+            holdSeconds = 0;
+            const timerEl = document.getElementById('hold-timer');
+            if (timerEl) timerEl.textContent = '00:00';
+            if (holdTimerInterval) clearInterval(holdTimerInterval);
+            holdTimerInterval = setInterval(() => {
+                holdSeconds += 1;
+                const mm = String(Math.floor(holdSeconds / 60)).padStart(2, '0');
+                const ss = String(holdSeconds % 60).padStart(2, '0');
+                if (timerEl) timerEl.textContent = `${mm}:${ss}`;
+            }, 1000);
+        }
+
+        function adminConfirmPaymentTrigger() {
+            if (holdTimerInterval) clearInterval(holdTimerInterval);
+            triggerHaptic('success');
+            playUiTone('chime');
+            setFlowStage('pos');
+            showToast('Подтверждено! Проведите картой О!Деньги или нажмите зелёную кнопку');
+        }
+
+        function flashPosKey(keyValue) {
+            const btn = document.querySelector(`[data-pos-key="${CSS.escape(keyValue)}"]`);
+            if (!btn) return;
+            btn.classList.add('is-pressed');
+            setTimeout(() => btn.classList.remove('is-pressed'), 160);
+        }
+
+        function pressPosKeypad(digit, btnEl) {
+            triggerHaptic('light');
+            if (btnEl) {
+                btnEl.classList.add('is-pressed');
+                setTimeout(() => btnEl.classList.remove('is-pressed'), 160);
+            }
+            const sub = document.getElementById('pos-lcd-sub');
+            if (sub) sub.textContent = `KEY [${digit}] · НАЖМИТЕ КАРТУ`;
+        }
+
+        function pressPosActionKey(color, btnEl) {
+            if (btnEl) {
+                btnEl.classList.add('is-pressed');
+                setTimeout(() => btnEl.classList.remove('is-pressed'), 160);
+            }
+            if (color === 'GREEN') {
+                completePosPayment();
+            } else if (color === 'YELLOW') {
+                triggerHaptic('light');
+                const sub = document.getElementById('pos-lcd-sub');
+                if (sub) sub.textContent = 'ПРИЛОЖИТЕ КАРТУ';
+            } else if (color === 'RED') {
+                triggerHaptic('light');
+                closePaymentFlow();
+            }
+        }
+
+        function tapCardOnPos() {
+            const card = document.getElementById('odengi-tap-card');
+            const stateLcd = document.getElementById('pos-lcd-state');
+            const subLcd = document.getElementById('pos-lcd-sub');
+            triggerHaptic('medium');
+            playUiTone('chime');
+
+            if (card) card.classList.add('is-tapping');
+            if (stateLcd) stateLcd.textContent = 'NFC...';
+            if (subLcd) subLcd.textContent = 'СЧИТЫВАНИЕ О!ДЕНЬГИ';
+
+            setTimeout(() => {
+                if (card) card.classList.remove('is-tapping');
+                flashPosKey('GREEN');
+                completePosPayment();
+            }, 650);
+        }
+
+        function completePosPayment() {
+            if (!pendingOrder) return;
+            const stateLcd = document.getElementById('pos-lcd-state');
+            const subLcd = document.getElementById('pos-lcd-sub');
+            if (stateLcd) stateLcd.textContent = 'APPROVED';
+            if (subLcd) subLcd.textContent = 'ОПЛАТА ПРОШЛА!';
+            triggerHaptic('success');
+            spawnNeonBurst(window.innerWidth / 2, window.innerHeight * 0.4, 34, '#34d399');
+
+            pendingOrder.status = 'Оплачено · Чек готов';
+            const idx = ordersHistory.findIndex(o => o.order_id === pendingOrder.order_id);
+            if (idx !== -1) ordersHistory[idx] = pendingOrder;
+            persistOrders();
+            updateOrdersUI();
+
+            setTimeout(() => {
+                const holderName = getTgHolderLabel();
+                document.getElementById('retro-tg-name').textContent = holderName;
+                document.getElementById('retro-order-id').textContent = pendingOrder.order_id;
+                document.getElementById('retro-item-title').textContent = pendingOrder.title;
+                document.getElementById('retro-recipient').textContent = pendingOrder.recipient;
+                document.getElementById('retro-amount').textContent = `${Number(pendingOrder.amount_kgs).toLocaleString('ru-RU')} СОМ`;
+                document.getElementById('retro-time').textContent = pendingOrder.timestamp || new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+                setFlowStage('retro');
+            }, 520);
+        }
+
+        function closePaymentFlow() {
+            if (holdTimerInterval) clearInterval(holdTimerInterval);
+            syncBackButton(false);
+            const flowModal = document.getElementById('payment-flow-modal');
+            if (flowModal) flowModal.classList.add('hidden');
+            isSubmitting = false;
         }
 
         function submitOrder() {
@@ -2770,14 +3105,9 @@
                 return;
             }
 
-            if (!insideTelegram && !BOT_USERNAME) {
-                showToast('Откройте магазин через бота в Telegram, чтобы оформить заказ');
-                return;
-            }
-
             isSubmitting = true;
             triggerHaptic('success');
-            spawnNeonBurst(window.innerWidth / 2, window.innerHeight * 0.45, 36, '#34d399');
+            spawnNeonBurst(window.innerWidth / 2, window.innerHeight * 0.45, 32, '#34d399');
 
             const finalKgs = activePromo ? activePromo.finalKgs : selectedItem.priceKgs;
             const timestamp = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
@@ -2788,56 +3118,22 @@
                 item_id: selectedItem.id,
                 title: selectedItem.title,
                 recipient: '@' + rawUser,
+                payer_tg: getTgHolderLabel(),
                 payment_method: 'О!Деньги (+996551271209)',
-                status: 'Ожидает проверки',
+                status: 'Проверяем в боте оплату',
                 amount_kgs: finalKgs,
                 promo_code: activePromo ? activePromo.code : '',
                 timestamp: timestamp
             };
 
-            pendingOrder = orderPayload;
             ordersHistory.unshift(orderPayload);
             persistOrders();
             updateOrdersUI();
-
-            const formView = document.getElementById('checkout-form-view');
-            const successView = document.getElementById('checkout-success-view');
-            if (formView) formView.classList.add('hidden');
-            if (successView) {
-                successView.classList.remove('hidden');
-                successView.classList.add('apple-pay-confirmed');
-            }
-
-            const subTitle = document.getElementById('success-subtitle');
-            const recOrdId = document.getElementById('receipt-order-id');
-            const recTitle = document.getElementById('receipt-item-title');
-            const recAmt = document.getElementById('receipt-amount-kgs');
-            const recTime = document.getElementById('receipt-timestamp');
-
-            if (subTitle) subTitle.textContent = `Получатель: @${rawUser} · О!Деньги`;
-            if (recOrdId) recOrdId.textContent = orderPayload.order_id;
-            if (recTitle) recTitle.textContent = orderPayload.title;
-            if (recAmt) recAmt.textContent = `${orderPayload.amount_kgs.toLocaleString('ru-RU')} сом`;
-            if (recTime) recTime.textContent = timestamp;
-
-            const promoRow = document.getElementById('receipt-promo-row');
-            if (activePromo) {
-                const recPromoCode = document.getElementById('receipt-promo-code');
-                if (recPromoCode) recPromoCode.textContent = `${activePromo.code} (-${activePromo.discountPercent}%)`;
-                if (promoRow) promoRow.classList.remove('hidden');
-            } else {
-                if (promoRow) promoRow.classList.add('hidden');
-            }
-            refreshIcons();
+            closeCheckout();
 
             setTimeout(() => {
-                try {
-                    deliverOrderToBot(orderPayload, rawUser);
-                } catch (err) {
-                    isSubmitting = false;
-                    showToast('Ошибка передачи в бот. Нажмите кнопку ниже.');
-                }
-            }, 900);
+                openPaymentFlowForOrder(orderPayload);
+            }, 220);
         }
 
         function repeatOrder(orderId) {
